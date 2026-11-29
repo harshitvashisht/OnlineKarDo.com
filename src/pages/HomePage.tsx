@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { CSSProperties } from 'react'
 import { useEnquiry } from '../context/EnquiryContext'
 import { SEO, OrganizationSchema, WebsiteSchema, LocalBusinessSchema } from '../components/SEO'
+import { WhatsAppMark } from '../components/WhatsAppMark'
 
 import { formspreeEndpoint } from '../config'
 
@@ -32,8 +33,8 @@ const services = [
     description: 'Set up a WhatsApp Business profile and a browsable catalogue that helps customers start a clear order enquiry.',
     services: ['WhatsApp ordering catalogue', 'Business profile setup', 'Product details', 'Order enquiry flow', 'Business hours', 'Contact links'],
     tech: ['WhatsApp Business', 'Product catalogue'],
-    image: 'https://images.pexels.com/photos/18553075/pexels-photo-18553075/free-photo-of-man-talking-on-phone-and-cooking-at-bazaar.jpeg?auto=compress&cs=tinysrgb&w=1400',
-    alt: 'Delhi street-food vendor taking a phone call while preparing food',
+    image: 'https://images.pexels.com/photos/4551619/pexels-photo-4551619.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Indian meal and cafe menu presented together for easy browsing',
     gradient: 'from-[#25d366] to-[#128c7e]',
     cta: 'Explore WhatsApp',
     href: '/whatsapp-commerce'
@@ -46,8 +47,8 @@ const services = [
     description: 'Set up a Google Business Profile and social pages with clear contact details customers can use.',
     services: ['Google Business Profile', 'Instagram Business', 'Facebook Business Page', 'Business details', 'Contact buttons', 'Local SEO basics'],
     tech: ['Google Business', 'Instagram', 'Facebook'],
-    image: 'https://images.pexels.com/photos/32657750/pexels-photo-32657750/free-photo-of-elegant-indian-restaurant-interior-with-ornate-decor.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'Elegant Indian restaurant with intricate arches and a welcoming dining space',
+    image: 'https://images.pexels.com/photos/23877500/pexels-photo-23877500.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'Warm, elegant Bengaluru restaurant interior ready to welcome local customers',
     gradient: 'from-[#4285f4] to-[#0866ff]',
     cta: 'Explore Local',
     href: '/local-discovery'
@@ -567,7 +568,7 @@ function ConnectedPlatformLogo({ name, mark, color, style }: (typeof connectedPl
     <span className="platform-trust-logo" aria-label={name}>
       <span className={`platform-logo-mark platform-logo-${style}`} style={{ color }} aria-hidden="true">
         {style === 'bag' ? <svg viewBox="0 0 32 36"><path d="M5 11h22l2 21H3l2-21Z" fill="currentColor"/><path d="M11 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" strokeWidth="2.5"/><text x="16" y="27" textAnchor="middle" fill="white" fontSize="15" fontWeight="800">S</text></svg>
-          : style === 'whatsapp' ? <svg viewBox="0 0 32 32"><path d="M7 25.5 8.3 20A11 11 0 1 1 12 24.2L7 25.5Z" fill="currentColor"/><path d="M12.1 10.7c-.4-.8-.8-.8-1.2-.8-.3 0-.7 0-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.3 2.6 4.2 6.4 5.7 3.2 1.2 3.8.9 4.5.8.7-.1 2.3-1 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.9-.6-.5-.2-2.3-1.1-2.7-1.2-.4-.2-.6-.2-.9.2-.3.5-1 1.2-1.2 1.5-.2.3-.5.3-1 .1-.5-.2-1.9-.7-3.6-2.2-1.3-1.2-2.2-2.7-2.5-3.2-.3-.5 0-.7.2-.9.2-.2.5-.5.7-.8.2-.3.3-.5.5-.8.1-.3 0-.6-.1-.8l-1.2-2.7Z" fill="white" transform="translate(3 0) scale(.82)"/></svg>
+          : style === 'whatsapp' ? <WhatsAppMark size={32} />
           : mark}
       </span>
       <span className={`platform-logo-wordmark platform-wordmark-${style}`}>{name}</span>
@@ -721,7 +722,7 @@ export default function HomePage() {
                       <h3 className="font-display text-3xl md:text-4xl leading-tight tracking-[-0.04em] text-[#101c29]">{service.title}</h3>
                     </div>
                     <div className={`pillar-icon w-16 h-16 rounded-2xl flex items-center justify-center text-3xl ${index === 0 ? 'bg-gradient-to-br from-[#087b87] to-[#44c7c3]' : index === 1 ? 'bg-gradient-to-br from-[#25d366] to-[#128c7e]' : 'bg-gradient-to-br from-[#4285f4] to-[#0866ff]'}`}>
-                      <service.icon size={32} className="text-white" />
+                      {index === 1 ? <WhatsAppMark size={36} variant="white" /> : <service.icon size={32} className="text-white" />}
                     </div>
                   </div>
 

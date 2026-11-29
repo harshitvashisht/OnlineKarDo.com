@@ -3,19 +3,20 @@ import { ArrowRight, ArrowUpRight, Check, Clock3, CreditCard, Globe, MapPin, Mes
 import { Link } from 'react-router-dom'
 import { useEnquiry } from '../context/EnquiryContext'
 import { SEO } from '../components/SEO'
+import { WhatsAppMark } from '../components/WhatsAppMark'
 
 const money = (value: number | string): string => `₹${Number(value).toLocaleString('en-IN')}`
 
-/* ---------- Photos (free to use, Burst by Shopify). Swap for your own paths any time. ---------- */
-const burst = (slug: string) => `https://burst.shopifycdn.com/photos/${slug}.jpg?width=1200&format=pjpg&exif=0&iptc=0`
+/* ---------- Indian small-business photography from Pexels. ---------- */
+const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`
 const IMG = {
-  open: burst('a-happy-store-owner-opens-for-the-day'),
-  ready: burst('shop-owner-gets-ready'),
-  online: burst('business-owner-working-on-online-store'),
-  typing: burst('store-owners-hands-typing-away'),
-  browse: burst('person-browses-clothing-racks-in-a-store'),
-  shops: burst('person-shops-in-a-clothing-store'),
-  people: burst('photo-of-people-shopping-in-a-clothing-store'),
+  open: pexels(36236282),
+  ready: pexels(26076354),
+  online: pexels(30296301),
+  typing: pexels(32144893),
+  browse: pexels(8886949),
+  shops: pexels(37014220),
+  market: pexels(15741144),
 }
 
 /* ---------- Data ---------- */
@@ -34,9 +35,9 @@ interface Pack {
 }
 
 const packs: Pack[] = [
-  { label: 'The essentials', name: 'Starter Digital Pack', description: 'A clean first step for getting found and contacted online.', price: 2999, includes: ['One-page template website', 'WhatsApp enquiry button', 'Google Maps and contact details', 'Social links', 'One revision round'], delivery: '24–48 hours*', button: 'Choose Starter', image: IMG.ready, alt: 'Shop owner getting the store ready for the day', accent: '#e36a27' },
-  { label: 'The business basics', name: 'Business Digital Pack', description: 'A more complete digital presence for a growing local business.', price: 4999, includes: ['Up to 5 website pages', 'WhatsApp Business profile setup', 'Google Business Profile setup help', 'Instagram and Facebook pages', 'Basic SEO + one revision round'], delivery: 'about 48 hours*', button: 'Choose Business', image: IMG.typing, alt: 'Store owner typing on a laptop to check online orders', accent: '#55c9c0', featured: true },
-  { label: 'The seller toolkit', name: 'Seller Digital Pack', description: 'A simple catalogue that helps customers browse and enquire.', price: 6999, includes: ['Template catalogue, up to 20 products', 'WhatsApp ordering buttons', 'Payment links or supported checkout', 'Instagram and Facebook pages', 'Shareable catalogue QR code'], delivery: '48–72 hours*', button: 'Choose Seller', image: IMG.browse, alt: 'Customer browsing clothing racks in a store', accent: '#d5a64b' },
+  { label: 'The essentials', name: 'Starter Digital Pack', description: 'A clean first step for getting found and contacted online.', price: 2999, includes: ['One-page template website', 'WhatsApp enquiry button', 'Google Maps and contact details', 'Social links', 'One revision round'], delivery: '24–48 hours*', button: 'Choose Starter', image: IMG.ready, alt: 'Contemporary Indian restaurant interior with warm local character', accent: '#e36a27' },
+  { label: 'The business basics', name: 'Business Digital Pack', description: 'A more complete digital presence for a growing local business.', price: 4999, includes: ['Up to 5 website pages', 'WhatsApp Business profile setup', 'Google Business Profile setup help', 'Instagram and Facebook pages', 'Basic SEO + one revision round'], delivery: 'about 48 hours*', button: 'Choose Business', image: IMG.typing, alt: 'Indian spices and ingredients arranged for a local food business', accent: '#55c9c0', featured: true },
+  { label: 'The seller toolkit', name: 'Seller Digital Pack', description: 'A simple catalogue that helps customers browse and enquire.', price: 6999, includes: ['Template catalogue, up to 20 products', 'WhatsApp ordering buttons', 'Payment links or supported checkout', 'Instagram and Facebook pages', 'Shareable catalogue QR code'], delivery: '48–72 hours*', button: 'Choose Seller', image: IMG.browse, alt: 'Colourful traditional Indian garments displayed in a boutique', accent: '#d5a64b' },
 ]
 
 const capabilities = [
@@ -54,13 +55,13 @@ const capabilities = [
 ]
 
 const marqueePhotos = [
-  { src: IMG.open, alt: 'Shop owner turning the sign to open' },
-  { src: IMG.online, alt: 'Business owner working on an online store' },
-  { src: IMG.shops, alt: 'Person shopping in a clothing store' },
-  { src: IMG.ready, alt: 'Shop owner preparing the storefront' },
-  { src: IMG.people, alt: 'People shopping in a store' },
-  { src: IMG.typing, alt: 'Hands typing on a laptop keyboard' },
-  { src: IMG.browse, alt: 'Customer browsing clothing racks' },
+  { src: IMG.open, alt: 'Indian sweets and snacks displayed at a local bakery' },
+  { src: IMG.online, alt: 'Colourful Indian spices ready for a product catalogue' },
+  { src: IMG.shops, alt: 'Handmade clay pots displayed for sale in India' },
+  { src: IMG.ready, alt: 'Modern restaurant interior in Goa, India' },
+  { src: IMG.market, alt: 'Grains and spices displayed at a Delhi market stall' },
+  { src: IMG.typing, alt: 'Indian spices and ingredients arranged at a market' },
+  { src: IMG.browse, alt: 'Traditional Indian garments displayed at a clothing market' },
 ]
 
 const monthlyPlans = [
@@ -191,16 +192,16 @@ export default function PacksPage() {
           {/* Photo collage */}
           <div className="relative mx-auto hidden h-[480px] w-full max-w-[520px] lg:block">
             <div className="pk-float absolute left-0 top-6 h-72 w-60 overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(16,42,61,.22)]">
-              <Photo src={IMG.open} alt="Shop owner turning the sign to open" className="h-full w-full" />
+              <Photo src={IMG.open} alt="Indian sweets and snacks displayed at a local bakery" className="h-full w-full" />
             </div>
             <div className="pk-float-b absolute right-0 top-0 h-60 w-60 overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(16,42,61,.22)]">
-              <Photo src={IMG.online} alt="Business owner working on an online store" className="h-full w-full" />
+              <Photo src={IMG.online} alt="Colourful Indian spices ready for a product catalogue" className="h-full w-full" />
             </div>
             <div className="pk-float absolute bottom-0 right-10 h-56 w-72 overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(16,42,61,.22)]">
-              <Photo src={IMG.people} alt="People shopping in a store" className="h-full w-full" />
+              <Photo src={IMG.shops} alt="Handmade clay pots displayed for sale in India" className="h-full w-full" />
             </div>
             <div className="pk-float-b absolute bottom-28 left-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#102a3d] shadow-lg">
-              <MessageCircle size={16} className="text-[#25a244]" /> WhatsApp orders
+              <WhatsAppMark size={18} /> WhatsApp orders
             </div>
             <div className="pk-float absolute right-2 top-[268px] flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#102a3d] shadow-lg">
               <MapPin size={16} className="text-[#e36a27]" /> Found on Google Maps
@@ -306,7 +307,7 @@ export default function PacksPage() {
             </Reveal>
             <Reveal delay={150}>
               <div className="relative h-64 overflow-hidden rounded-[32px] shadow-[0_24px_60px_rgba(16,42,61,.16)] md:h-80">
-                <Photo src={IMG.online} alt="Business owner keeping an online store up to date" className="h-full w-full" />
+                <Photo src={IMG.online} alt="Colourful Indian spices ready for an online product catalogue" className="h-full w-full" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#102a3d]/55 to-transparent" />
                 <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#102a3d] shadow-lg">
                   <ShieldCheck size={16} className="text-[#087b87]" /> Website care, handled
@@ -375,7 +376,7 @@ export default function PacksPage() {
             </div>
           ))}
         </Marquee>
-        <p className="mt-6 text-center text-xs text-white/40">Photos via Burst by Shopify.</p>
+        <p className="mt-6 text-center text-xs text-white/40">Photos via Pexels.</p>
       </section>
 
       {/* Good to know */}
