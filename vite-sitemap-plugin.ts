@@ -47,7 +47,6 @@ export function sitemapPlugin() {
     closeBundle() {
       const distDir = path.resolve(__dirname, 'dist')
       const sitemapPath = path.join(distDir, 'sitemap.xml')
-      const robotsPath = path.join(distDir, 'robots.txt')
 
       const today = new Date().toISOString().split('T')[0]
 
@@ -77,49 +76,9 @@ ${sitemapUrls.map(u => `  <url>
   </url>`).join('\n')}
 </urlset>`
 
-      const robots = `User-agent: *
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-Sitemap: ${BASE_URL}/sitemap.xml
-`
-
       fs.writeFileSync(sitemapPath, sitemap)
-      fs.writeFileSync(robotsPath, robots)
 
-      console.log('✅ Generated sitemap.xml and robots.txt')
+      console.log('✅ Generated sitemap.xml')
     },
   }
 }
