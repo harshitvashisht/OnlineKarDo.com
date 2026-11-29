@@ -19,8 +19,8 @@ const services = [
     description: 'One-page and 3–5 page business websites, with domain, email and basic SEO setup options.',
     services: ['One-page website', '3–5 page website', 'Domain setup', 'Business email', 'Basic SEO', 'Contact flows'],
     tech: ['Responsive design', 'Custom domain', 'Search basics'],
-    image: 'https://images.pexels.com/photos/7351633/pexels-photo-7351633.jpeg?auto=compress&cs=tinysrgb&w=1400',
-    alt: 'Indian small-business owner working on her laptop at home',
+    image: 'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Website design and development in progress on screen',
     gradient: 'from-[#087b87] to-[#44c7c3]',
     cta: 'Explore Web',
     href: '/web-development'
@@ -231,7 +231,6 @@ function StackedServiceCategories({ heading, items, categories, stacked = true }
           <Link key={item.number} to={item.href} className={`${stacked ? 'service-stack-card' : 'relative'} block min-h-[92px] rounded-2xl border border-[#d5e5eb] bg-gradient-to-br ${item.tint} p-4 shadow-[0_12px_30px_rgba(16,53,73,.12)] transition hover:-translate-y-1 hover:border-[#087b87] hover:shadow-[0_18px_38px_rgba(16,53,73,.18)]`} style={stacked ? { '--service-stack-offset': `${index * 18}px`, '--service-stack-offset-mobile': `${index * 12}px`, '--service-stack-offset-small': `${index * 10}px`, zIndex: index + 1 } as CSSProperties : undefined}>
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-start gap-3">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#0a526c] text-[10px] font-bold text-white">{item.number}</span>
                 <span className="min-w-0"><small className="block text-[10px] font-bold uppercase tracking-[.12em] text-[#087b87]">{item.category}</small><b className="mt-1 block text-sm leading-snug text-[#132c3d] sm:text-base">{item.title}</b></span>
               </div>
               <span className="shrink-0 text-sm font-bold text-[#132c3d]">{money(item.price)}</span>
@@ -263,7 +262,7 @@ function ProcessExperience({ onEnquiry }: { onEnquiry: () => void }) {
           <div className="flex flex-wrap gap-2 lg:justify-end" role="tablist" aria-label="Setup process steps">
             {processSteps.map((item, index) => (
               <button key={item.number} id={`process-tab-${index}`} type="button" role="tab" aria-selected={activeStep === index} aria-controls="process-panel" tabIndex={activeStep === index ? 0 : -1} onKeyDown={event => { if (event.key === 'ArrowRight') { event.preventDefault(); selectStep(activeStep + 1) } if (event.key === 'ArrowLeft') { event.preventDefault(); selectStep(activeStep - 1) } }} onClick={() => selectStep(index)} className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition ${activeStep === index ? 'border-[#a9eee8] bg-[#a9eee8] text-[#21133e]' : 'border-white/20 text-white/70 hover:border-white/50 hover:text-white'}`}>
-                {item.number} <span className="hidden sm:inline">{item.title}</span>
+                <span className="hidden sm:inline">{item.title}</span>
               </button>
             ))}
           </div>
@@ -716,9 +715,6 @@ export default function HomePage() {
                 <div className="service-content space-y-6 pr-4 lg:pr-8">
                   <div className="flex items-start justify-between">
                     <div className="space-y-2">
-                      <span className="service-label inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/10 px-3 py-1.5 text-[9px] font-bold tracking-[.15em] backdrop-blur text-white">
-                        {service.number}
-                      </span>
                       <h3 className="font-display text-3xl md:text-4xl leading-tight tracking-[-0.04em] text-[#101c29]">{service.title}</h3>
                     </div>
                     <div className={`pillar-icon w-16 h-16 rounded-2xl flex items-center justify-center text-3xl ${index === 0 ? 'bg-gradient-to-br from-[#087b87] to-[#44c7c3]' : index === 1 ? 'bg-gradient-to-br from-[#25d366] to-[#128c7e]' : 'bg-gradient-to-br from-[#4285f4] to-[#0866ff]'}`}>

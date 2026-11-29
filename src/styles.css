@@ -20,7 +20,8 @@
 .service-card:hover{transform:translateY(-4px);border-color:#c6d3c6;box-shadow:0 14px 35px #162b2214}
 .service-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
 .service-mark{width:40px;height:40px;border-radius:12px;background:#f7e6d9;color:var(--orange);display:grid;place-items:center;font:700 1.12rem 'Space Grotesk'}
-.service-number{font:600 .7rem 'Space Grotesk';color:#8a988b}
+.service-number-circle{width:28px;height:28px;border-radius:50%;background:#0a526c;color:#fff;display:flex;align-items:center;justify-content:center;font:700 .75rem 'Space Grotesk';line-height:1;flex-shrink:0}
+.service-stack-number{width:36px;height:36px;border-radius:50%;background:#0a526c;color:#fff;display:flex;align-items:center;justify-content:center;font:700 .85rem 'Space Grotesk';line-height:1;flex-shrink:0}
 .service-category{font-size:.63rem;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
 .service-card-title{display:block;font:600 1.08rem/1.2 'Space Grotesk';margin:7px 0 7px;letter-spacing:-.03em}
 .service-card-summary{font-size:.75rem;line-height:1.5;color:#6c776e;min-height:45px}
@@ -2216,6 +2217,22 @@
 }
 
 /* Sticky service navigation */
+.service-category-number {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #0a526c;
+  color: #fff;
+  padding: 0 0 .02em .06em;
+  font: 700 .78rem/1 'Space Grotesk', sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: center;
+}
 .service-stack-card { position: sticky; top: calc(92px + var(--service-stack-offset, 0px)); scroll-margin-top: 92px; }
 @media (max-width: 720px) {
   .service-stack-card { top: calc(72px + var(--service-stack-offset-mobile, 0px)); scroll-margin-top: 72px; }

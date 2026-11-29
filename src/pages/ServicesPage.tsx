@@ -51,7 +51,7 @@ function ServiceCard({ service, index }: ServiceCardProps) {
   return (
     <Link to={`/services/${service.id}`} className="service-card-link">
       <div className={`service-card !rounded-[22px] !border-[#e5e0d5] !border-t-4 !bg-[#fffdf7] !p-6 !shadow-[0_10px_36px_rgba(31,53,42,0.06)] hover:-translate-y-1! hover:!shadow-xl ${['!border-t-[#e36a27]','!border-t-[#7b91a0]','!border-t-[#779166]','!border-t-[#d5a64b]'][index % 4]}`}>
-        <span className="service-card-top"><span className="service-mark">{service.mark}</span><span className="service-number">{String(index + 1).padStart(2, '0')}</span></span>
+        <span className="service-card-top"><span className="service-mark">{service.mark}</span><span className="service-number-circle">{String(index + 1).padStart(2, '0')}</span></span>
         <span className="service-category">{service.category}</span>
         <strong className="service-card-title">{service.name}</strong>
         <span className="service-card-summary">{service.summary}</span>

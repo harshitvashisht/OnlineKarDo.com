@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check, Menu, X, ShoppingBag, HeartPulse, House, Utensils, Briefcase, GraduationCap, GraduationCap as GradCap } from 'lucide-react'
+import { WhatsAppMark } from './components/WhatsAppMark'
 import { BrowserRouter, StaticRouter, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { formspreeEndpoint } from './config'
@@ -441,7 +442,9 @@ export function AppContent() {
       <LanguageSection />
       <Footer />
       {enquiryOffer && <EnquiryModal key={`${enquiryOffer}-${enquiryBusiness}`} offer={enquiryOffer} businessType={enquiryBusiness} onClose={() => { setEnquiryOffer(''); setEnquiryBusiness('') }} />}
-      <a className="floating-contact !rounded-full !bg-[#101c29] !text-white !shadow-[0_16px_38px_rgba(29,21,50,0.28)] hover:!bg-[#087b87]" href={whatsappHref} target={waNumber ? '_blank' : undefined} rel={waNumber ? 'noreferrer' : undefined} aria-label="Contact OnlineKarDo"><ArrowUpRight size={17} /><span>Let&apos;s talk</span></a>
+<a className="floating-contact !rounded-full !bg-[#25d366] !text-white !shadow-[0_16px_38px_rgba(37,211,102,0.4)] hover:!bg-[#128c7e] transition-transform hover:scale-105" href={whatsappHref} target={waNumber ? '_blank' : undefined} rel={waNumber ? 'noreferrer' : undefined} aria-label="Chat on WhatsApp">
+        <WhatsAppMark size={26} variant="white" />
+      </a>
       <div className={`toast ${toast ? 'show' : ''}`} role="status" aria-live="polite">{toast}</div>
     </>
   )
