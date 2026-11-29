@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { SEO } from '../components/SEO'
+import { SEO, ServiceListSchema } from '../components/SEO'
 
 const money = (value: number | string): string => `₹${Number(value).toLocaleString('en-IN')}`
 
@@ -72,6 +72,13 @@ export default function ServicesPage() {
         description="Pick from 14 individual services: websites, WhatsApp ordering, payment links, catalogues, menus, SEO, social profiles, Google Business, domain/email. Transparent pricing from ₹499."
         canonical="/services"
       />
+      <ServiceListSchema services={services.map(s => ({
+        name: s.name,
+        description: s.summary,
+        price: s.price,
+        category: s.category,
+        url: `https://onlinekardo.com/services/${s.id}`,
+      }))} />
       <section className="page-hero page-hero--services !bg-gradient-to-br !from-[#211832] !via-[#49318d] !to-[#087b87] !py-24 !text-white md:!py-32">
         <div className="container !max-w-6xl !text-left">
           <span className="eyebrow !text-[#ffe27a]">Build your own bundle</span>

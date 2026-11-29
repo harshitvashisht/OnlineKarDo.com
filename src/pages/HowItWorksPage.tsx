@@ -403,7 +403,7 @@ export default function HowItWorksPage() {
             <h2 className="text-4xl font-bold tracking-[-.04em] text-[#102a3d] md:text-5xl">What we need from you.</h2>
             <p className="mt-4 text-lg text-[#5e6b76]">The faster you share, the faster we ship. Most businesses have much of this ready already, and we help organise the rest.</p>
           </Reveal>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {whatYouProvide.map((cat, i) => (
               <Reveal key={cat.title} delay={i * 80} className="h-full">
                 <article className="group h-full rounded-[24px] border border-[#e0eaee] bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_54px_rgba(16,42,61,.12)]" style={{ borderTop: `4px solid ${cat.accent}` }}>

@@ -375,13 +375,6 @@ export default function PacksPage() {
             </div>
           ))}
         </Marquee>
-        <Marquee duration={70} reverse className="mt-6">
-          {[...marqueePhotos].reverse().map((p, i) => (
-            <div key={i} className="mx-3 h-44 w-64 shrink-0 overflow-hidden rounded-[24px] opacity-90">
-              <Photo src={p.src} alt={p.alt} className="h-full w-full transition-transform duration-700 hover:scale-110" />
-            </div>
-          ))}
-        </Marquee>
         <p className="mt-6 text-center text-xs text-white/40">Photos via Burst by Shopify.</p>
       </section>
 

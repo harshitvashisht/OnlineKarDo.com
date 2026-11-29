@@ -138,8 +138,8 @@ function Header({ isService, onEnquiry }: HeaderProps) {
     <>
     <header className={`site-header !border-0 !bg-transparent !shadow-none !backdrop-blur-none ${homeHeader ? '!absolute !left-0 !right-0 !top-3 !z-50 !h-auto md:!top-5 xl:!top-6' : '!sticky !top-0 !z-50 !h-auto !bg-[#f7fafb]/85 !backdrop-blur-xl'}`}>
       <div className={`container nav-wrap !relative !justify-between ${homeHeader ? '!h-auto !w-full !max-w-none !gap-3 !px-4 !py-2 md:!gap-5 md:!px-10 md:!py-3' : '!h-auto !w-full !max-w-[1440px] !gap-3 !px-4 !py-2 md:!gap-5 md:!px-8'}`}>
-        <Link to="/" className="brand !shrink-0 !rounded-full !border !border-white/80 !bg-white/95 !px-3 !py-1 !shadow-[0_14px_42px_rgba(5,18,43,.17)] backdrop-blur-xl sm:!px-4 md:!h-[58px] md:!px-5 md:!py-0.5" aria-label="OnlineKarDo home">
-          <img className="!w-[140px] sm:!w-[150px] md:!w-[154px]" src="/assets/onlinekardo-logo.jpeg" alt="OnlineKarDo — Get Your Business Online" />
+        <Link to="/" className="brand !shrink-0 !rounded-full !border !border-white/80 !bg-white/95 !shadow-[0_14px_42px_rgba(5,18,43,.17)] backdrop-blur-xl !h-[48px] !w-[140px] md:!h-[56px] md:!w-[170px] lg:!h-[64px] lg:!w-[200px] !px-0 !py-0" aria-label="OnlineKarDo home">
+          <img className="!w-full !h-full !rounded-full object-cover" src="/assets/onlinekardo-logo.jpeg" alt="OnlineKarDo — Get Your Business Online" />
         </Link>
         <nav id="main-nav" className={`main-nav ${open ? 'open' : ''} !gap-1 !rounded-3xl !border !border-white/80 !bg-white/95 !p-3 !shadow-[0_14px_42px_rgba(5,18,43,.17)] !backdrop-blur-xl md:!relative md:!left-auto md:!right-auto md:!top-auto md:!flex md:!items-center md:!gap-1 md:!rounded-full md:!px-2 md:!py-2`} aria-label="Main navigation">
           {links.slice(0, 3).map(({ label, to }) => (
@@ -227,6 +227,32 @@ function ServicesMegaMenu({ onClose }: { onClose: () => void }) {
       <button type="button" onClick={onClose} className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white text-[#263847] shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087b87] md:right-4 md:top-4" aria-label="Close services menu"><X size={18}/></button>
     </section>
   </div>
+}
+
+function LanguageSection() {
+  const languages = ['English', 'हिन्दी', 'தமிழ்', 'తెలుగు', 'ಕನ್ನಡ', 'മലയാളം', 'বাংলা', 'मराठी', 'ગુજરાતી', 'ਪੰਜਾਬੀ']
+  return (
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#071e32] via-[#082f47] to-[#054058] py-16 md:py-24" aria-labelledby="language-heading">
+      <div className="absolute inset-0 -z-10 opacity-50" style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(8,123,135,.4), transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(85,201,192,.3), transparent 40%)' }} />
+      <div className="container relative z-10 text-center">
+        <span className="eyebrow inline-block mb-4" style={{ color: '#7de4d9' }}>Languages we support</span>
+        <h2 id="language-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-semibold leading-[0.98] tracking-[-0.065em] text-white mb-4">
+          We speak <span className="bg-gradient-to-r from-[#63d6c8] to-[#55c9c0] bg-clip-text text-transparent">your language</span>.
+        </h2>
+        <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/80 mb-8">
+          Professional digital solutions with support in Indian languages. We communicate in the language your customers prefer.
+        </p>
+        <div className="flex flex-wrap justify-center gap-2 text-sm font-semibold">
+          {languages.map(language => (
+            <span key={language} className="rounded-full px-4 py-2 text-white/95 transition hover:scale-105" style={{ background: 'linear-gradient(135deg, rgba(8,123,135,.9), rgba(85,201,192,.7))', boxShadow: '0 4px 14px rgba(8,123,135,.25)' }}>
+              {language}
+            </span>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-white/65">And more Indian languages on request.</p>
+      </div>
+    </section>
+  )
 }
 
 function Footer() {
@@ -414,6 +440,7 @@ function AppContent() {
           <Route path="/fineprint" element={<FineprintPage />} />
         </Routes>
       </main>
+      <LanguageSection />
       <Footer />
       {enquiryOffer && <EnquiryModal key={`${enquiryOffer}-${enquiryBusiness}`} offer={enquiryOffer} businessType={enquiryBusiness} onClose={() => { setEnquiryOffer(''); setEnquiryBusiness('') }} />}
       <a className="floating-contact !rounded-full !bg-[#101c29] !text-white !shadow-[0_16px_38px_rgba(29,21,50,0.28)] hover:!bg-[#087b87]" href={whatsappHref} target={waNumber ? '_blank' : undefined} rel={waNumber ? 'noreferrer' : undefined} aria-label="Contact OnlineKarDo"><ArrowUpRight size={17} /><span>Let&apos;s talk</span></a>

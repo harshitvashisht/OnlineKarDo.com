@@ -92,8 +92,8 @@ const industries = [
     name: 'E-commerce & Retail',
     icon: ShoppingBag,
     vignette: 'Storefront',
-    image: '/assets/industries/storefront.jpg',
-    alt: 'Shopkeeper packing an online order at a small retail store',
+    image: 'https://images.pexels.com/photos/26861411/pexels-photo-26861411/free-photo-of-man-working-in-store.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Shopkeeper arranging colorful products in an Indian grocery store',
     tagline: 'Speed and trust at checkout are your revenue.',
     description: 'Storefronts that load fast, stay PCI DSS 4.0 compliant, and convert on Shopify or WooCommerce.',
     platforms: ['Shopify', 'WooCommerce', 'Webflow', 'Custom'],
@@ -105,8 +105,8 @@ const industries = [
     name: 'Healthcare',
     icon: HeartPulse,
     vignette: 'Clinic',
-    image: '/assets/industries/clinic.jpg',
-    alt: 'Doctor speaking with a patient in a clinic',
+    image: 'https://images.pexels.com/photos/32428850/pexels-photo-32428850/free-photo-of-professional-female-doctor-portrait-in-clinic.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Female doctor in a modern clinic in Delhi, India',
     tagline: 'Two compliance layers at once: HIPAA and accessibility.',
     description: 'Patient-facing sites that satisfy HIPAA and ADA/WCAG 2.1 AA together, ahead of federal Section 504 deadlines.',
     platforms: ['WordPress', 'Webflow', 'Custom', 'Headless'],
@@ -170,8 +170,8 @@ const industries = [
     name: 'Education & Training',
     icon: GraduationCap,
     vignette: 'Campus',
-    image: '/assets/industries/education.jpg',
-    alt: 'Students learning together in a classroom',
+    image: 'https://images.pexels.com/photos/18012464/pexels-photo-18012464/free-photo-of-two-boys-in-school-uniforms-sitting-at-desks.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Students in uniform learning in an Indian classroom',
     tagline: 'Programs, admissions, and enquiry paths that convert.',
     description: 'Course catalogues, admission funnels, and parent-facing journeys built for schools, coaching centres, and ed-tech platforms.',
     platforms: ['WordPress', 'Webflow', 'Custom', 'LMS integration'],
@@ -249,8 +249,8 @@ const faqs = [
 const stats = [
   { value: '7', label: 'Industries we build deep for' },
   { value: '3', label: 'Dedicated teams: Web, Branding & AI' },
-  { value: '4', label: 'Global offices, four time zones' },
-  { value: '37+', label: 'Countries served worldwide' }
+  { value: 'Pan India', label: 'Serving businesses across India' },
+  { value: '10+', label: 'Indian languages supported' }
 ]
 
 /* ---------- Page ---------- */
@@ -606,7 +606,7 @@ export default function IndustriesPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
             {industries.map((industry) => (
               <Link key={industry.id} to={industry.href} className="industry-card group">
                 <div className="industry-card-inner !rounded-[22px] overflow-hidden border border-[#e5e0d5] !bg-white !shadow-[0_10px_36px_rgba(31,53,42,0.06)] hover:!shadow-xl transition-all duration-300 h-full">
@@ -701,7 +701,7 @@ export default function IndustriesPage() {
           </div>
 
           <p className="text-center text-white/50 mt-12 max-w-2xl mx-auto">
-            Four offices — India, USA, Canada and UAE — serving clients in 37+ countries worldwide.
+            Headquartered in Bengaluru, serving businesses across India in the languages their customers use.
           </p>
         </div>
       </section>

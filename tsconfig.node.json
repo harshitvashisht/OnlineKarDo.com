@@ -16,5 +16,5 @@
     "resolveJsonModule": true,
     "composite": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "vite-sitemap-plugin.ts"]
 }

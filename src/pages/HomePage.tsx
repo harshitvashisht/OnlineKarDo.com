@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { CSSProperties } from 'react'
 import { useEnquiry } from '../context/EnquiryContext'
-import { SEO, OrganizationSchema } from '../components/SEO'
+import { SEO, OrganizationSchema, WebsiteSchema, LocalBusinessSchema } from '../components/SEO'
 
 import { formspreeEndpoint } from '../config'
 
@@ -18,8 +18,8 @@ const services = [
     description: 'One-page and 3–5 page business websites, with domain, email and basic SEO setup options.',
     services: ['One-page website', '3–5 page website', 'Domain setup', 'Business email', 'Basic SEO', 'Contact flows'],
     tech: ['Responsive design', 'Custom domain', 'Search basics'],
-    image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Modern web design workspace',
+    image: 'https://images.pexels.com/photos/7351633/pexels-photo-7351633.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Indian small-business owner working on her laptop at home',
     gradient: 'from-[#087b87] to-[#44c7c3]',
     cta: 'Explore Web',
     href: '/web-development'
@@ -32,8 +32,8 @@ const services = [
     description: 'Set up a WhatsApp Business profile and a browsable catalogue that helps customers start a clear order enquiry.',
     services: ['WhatsApp ordering catalogue', 'Business profile setup', 'Product details', 'Order enquiry flow', 'Business hours', 'Contact links'],
     tech: ['WhatsApp Business', 'Product catalogue'],
-    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85',
-    alt: 'WhatsApp ordering on mobile',
+    image: 'https://images.pexels.com/photos/18553075/pexels-photo-18553075/free-photo-of-man-talking-on-phone-and-cooking-at-bazaar.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Delhi street-food vendor taking a phone call while preparing food',
     gradient: 'from-[#25d366] to-[#128c7e]',
     cta: 'Explore WhatsApp',
     href: '/whatsapp-commerce'
@@ -46,11 +46,39 @@ const services = [
     description: 'Set up a Google Business Profile and social pages with clear contact details customers can use.',
     services: ['Google Business Profile', 'Instagram Business', 'Facebook Business Page', 'Business details', 'Contact buttons', 'Local SEO basics'],
     tech: ['Google Business', 'Instagram', 'Facebook'],
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Local business on Google Maps',
+    image: 'https://images.pexels.com/photos/32657750/pexels-photo-32657750/free-photo-of-elegant-indian-restaurant-interior-with-ornate-decor.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'Elegant Indian restaurant with intricate arches and a welcoming dining space',
     gradient: 'from-[#4285f4] to-[#0866ff]',
     cta: 'Explore Local',
     href: '/local-discovery'
+  }
+]
+
+const heroBusinessPhotos = [
+  {
+    src: 'https://images.pexels.com/photos/21005657/pexels-photo-21005657/free-photo-of-man-in-turban-working-at-store.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Shopkeeper arranging goods outside his shop in Rajasthan',
+    label: 'Local shops'
+  },
+  {
+    src: 'https://images.pexels.com/photos/18553075/pexels-photo-18553075/free-photo-of-man-talking-on-phone-and-cooking-at-bazaar.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Street food vendor taking an order at his stall',
+    label: 'Food & hospitality'
+  },
+  {
+    src: 'https://images.pexels.com/photos/6949788/pexels-photo-6949788.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'South Asian woman shopkeeper in a sari at her store',
+    label: 'Independent retail'
+  },
+  {
+    src: 'https://images.pexels.com/photos/8886951/pexels-photo-8886951.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Customer browsing embroidered saris in an Indian boutique',
+    label: 'Local boutiques'
+  },
+  {
+    src: 'https://images.pexels.com/photos/38757822/pexels-photo-38757822/free-photo-of-cozy-cafe-interior-with-warm-lighting-in-india.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    alt: 'Warm-lit Indian cafe interior with pastries and drinks',
+    label: 'Indian cafes'
   }
 ]
 
@@ -111,26 +139,26 @@ function ScrollCollapseDirections({ onChoice }: { onChoice: (choice: string) => 
           <div className={`mx-auto max-w-4xl text-center transition-all duration-500 ${collapsed ? 'mb-8' : 'mb-14 lg:mb-16'}`}>
             <span className="eyebrow mb-4 inline-block text-[#087b87]">A connected digital setup</span>
             <h2 id="directions-title" className={`font-display font-semibold leading-[.98] tracking-[-.065em] text-[#132c3d] transition-all duration-500 ${collapsed ? 'text-3xl md:text-4xl' : 'text-4xl md:text-5xl lg:text-6xl'}`}>
-              {collapsed ? 'One partner. One clear path.' : <>What we do.<br /><span className="bg-gradient-to-r from-[#087b87] to-[#55c9c0] bg-clip-text text-transparent">Everything connected.</span></>}
+              {collapsed ? 'One partner. One clear path.' : <>What we offer.<br /><span className="text-[#087b87]">Everything connected.</span></>}
             </h2>
             <p className={`mx-auto max-w-2xl overflow-hidden text-lg leading-relaxed text-[#536a78] transition-all duration-500 ${collapsed ? 'mt-0 max-h-0 opacity-0' : 'mt-5 max-h-28 opacity-100'}`}>
               Bring your website, WhatsApp, local discovery and social presence into one practical setup—with a clear scope and a team that keeps the pieces connected.
             </p>
           </div>
 
-          <div className={`mx-auto grid max-w-6xl gap-5 transition-all duration-700 lg:grid-cols-[.82fr_1.18fr] ${collapsed ? 'gap-3' : 'gap-5'}`}>
-            <div className={`relative overflow-hidden rounded-[28px] bg-[#101c29] text-white shadow-[0_28px_80px_rgba(16,28,41,.18)] transition-all duration-700 ${collapsed ? 'p-5 md:p-6' : 'p-7 md:p-9 lg:p-10'}`}>
+          <div className={`mx-auto grid max-w-7xl gap-5 transition-all duration-700 lg:grid-cols-[.95fr_1.25fr] ${collapsed ? 'gap-4' : 'gap-6'}`}>
+            <div className={`relative min-h-[360px] overflow-hidden rounded-[28px] bg-[#101c29] text-white shadow-[0_28px_80px_rgba(16,28,41,.18)] transition-all duration-700 lg:min-h-[400px] ${collapsed ? 'p-5 md:p-6' : 'p-8 md:p-10 lg:p-12'}`}>
               <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#36cfc0]/25 blur-3xl" />
               <div className="relative">
                 <span className="text-xs font-bold uppercase tracking-[.16em] text-[#7de4d9]">The joined-up approach</span>
-                <h3 className={`mt-3 font-display font-semibold tracking-[-.05em] transition-all duration-500 ${collapsed ? 'text-2xl' : 'text-3xl md:text-4xl'}`}>From first click to enquiry.</h3>
-                <p className={`overflow-hidden leading-relaxed text-white/70 transition-all duration-500 ${collapsed ? 'mt-0 max-h-0 opacity-0' : 'mt-4 max-h-24 opacity-100'}`}>
+                <h3 className={`mt-3 font-display font-semibold tracking-[-.05em] transition-all duration-500 ${collapsed ? 'text-2xl' : 'text-3xl md:text-4xl lg:text-[2.6rem]'}`}>From first click to enquiry.</h3>
+                <p className={`overflow-hidden text-base leading-relaxed text-white/90 transition-all duration-500 md:text-lg ${collapsed ? 'mt-0 max-h-0 opacity-0' : 'mt-4 max-h-40 opacity-100'}`}>
                   A clear customer journey across the places where people find you, learn about you and get in touch.
                 </p>
                 <div className={`mt-6 flex flex-wrap items-center gap-2 transition-all duration-500 ${collapsed ? 'mt-4' : ''}`}>
                   {['Website', 'WhatsApp', 'Google & social'].map((label, index) => (
                     <div key={label} className="flex items-center gap-2">
-                      <span className={`rounded-full border border-white/15 bg-white/[.08] px-3 py-2 text-xs font-semibold ${index === 1 ? 'text-[#7de4d9]' : 'text-white/90'}`}>{label}</span>
+                      <span className={`rounded-full border border-white/20 bg-white/[.1] px-4 py-2.5 text-sm font-semibold ${index === 1 ? 'text-[#91f0e2]' : 'text-white'}`}>{label}</span>
                       {index < 2 && <ArrowRight size={14} className="text-[#7de4d9]" />}
                     </div>
                   ))}
@@ -138,14 +166,14 @@ function ScrollCollapseDirections({ onChoice }: { onChoice: (choice: string) => 
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:gap-5">
               {doors.map((door, index) => (
-                <article key={door.title} className={`flex flex-col rounded-[28px] border transition-all duration-700 ${index === 0 ? 'border-[#72ddd2]/30 bg-gradient-to-br from-[#e7fbf7] to-white' : 'border-[#b7d3e9] bg-gradient-to-br from-[#eaf4ff] to-white'} ${collapsed ? 'p-5 md:p-6' : 'p-7 md:p-8'}`}>
+                <article key={door.title} className={`flex min-h-[360px] flex-col rounded-[28px] border transition-all duration-700 lg:min-h-[400px] ${index === 0 ? 'border-[#72ddd2]/40 bg-gradient-to-br from-[#e7fbf7] to-white' : 'border-[#b7d3e9] bg-gradient-to-br from-[#eaf4ff] to-white'} ${collapsed ? 'p-5 md:p-6' : 'p-8 md:p-10 lg:p-11'}`}>
                   <span className={`text-[10px] font-bold uppercase tracking-[.15em] ${index === 0 ? 'text-[#087b87]' : 'text-[#3974a6]'}`}>{door.subtitle}</span>
-                  <h3 className={`mt-3 font-display font-semibold tracking-[-.05em] text-[#132c3d] transition-all duration-500 ${collapsed ? 'text-xl' : 'text-2xl md:text-3xl'}`}>{door.title}</h3>
-                  <p className={`overflow-hidden leading-relaxed text-[#536a78] transition-all duration-500 ${collapsed ? 'mt-0 max-h-0 opacity-0' : 'mt-4 max-h-28 opacity-100'}`}>{door.description}</p>
+                  <h3 className={`mt-3 font-display font-semibold tracking-[-.05em] text-[#132c3d] transition-all duration-500 ${collapsed ? 'text-xl' : 'text-2xl md:text-3xl lg:text-[2rem]'}`}>{door.title}</h3>
+                  <p className={`overflow-hidden text-base leading-relaxed text-[#344c60] transition-all duration-500 md:text-lg ${collapsed ? 'mt-0 max-h-0 opacity-0' : 'mt-4 max-h-40 opacity-100'}`}>{door.description}</p>
                   <ul className={`space-y-2 overflow-hidden transition-all duration-500 ${collapsed ? 'mt-0 max-h-0 opacity-0' : 'mt-5 max-h-56 opacity-100'}`}>
-                    {door.bullets.slice(0, 3).map(item => <li key={item} className="flex items-start gap-2 text-sm text-[#42596b]"><Check size={15} className="mt-0.5 shrink-0 text-[#087b87]" />{item}</li>)}
+                    {door.bullets.slice(0, 3).map(item => <li key={item} className="flex items-start gap-2 text-base text-[#30485d]"><Check size={16} className="mt-1 shrink-0 text-[#087b87]" />{item}</li>)}
                   </ul>
                   <button type="button" onClick={() => onChoice(door.cta)} className={`mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 font-bold transition-all ${collapsed ? 'mt-4' : 'mt-7'} ${index === 0 ? 'bg-[#63d6c8] text-[#123145] hover:bg-[#83e9dc]' : 'bg-[#087b87] text-white hover:bg-[#075c68]'}`}>
                     {door.cta}<ArrowUpRight size={16} />
@@ -357,7 +385,7 @@ const homepageMetrics = [
   { value: 3, suffix: '', label: 'connected service areas', Icon: Globe },
   { value: 14, suffix: '', label: 'individual setup services', Icon: Check },
   { value: 3, suffix: '', label: 'fixed-scope setup packs', Icon: Smartphone },
-  { value: 24, endValue: 72, suffix: 'h', label: 'pack delivery target*', Icon: Zap },
+  { value: 24, endValue: 72, suffix: ' hours', label: 'pack delivery target*', Icon: Zap },
 ]
 
 function AnimatedMetric({ value, endValue, suffix, label, Icon, className = '' }: { value: number; endValue?: number; suffix: string; label: string; Icon: LucideIcon; className?: string }) {
@@ -433,10 +461,10 @@ function CompactEnquiryForm() {
 
   return <form className="grid grid-cols-1 gap-3 sm:grid-cols-2" onSubmit={submit}>
     <input type="hidden" name="_subject" value="OnlineKarDo website enquiry"/>
-    <label className="grid gap-1.5 text-xs font-semibold text-white/70">Your name<input required name="name" autoComplete="name" placeholder="Name" className="min-h-11 rounded-xl border border-white/15 bg-[#0b1724]/55 px-3 text-sm text-white placeholder:text-white/35 outline-none transition focus:border-[#7de4d9]"/></label>
-    <label className="grid gap-1.5 text-xs font-semibold text-white/70">Business name<input name="business_name" autoComplete="organization" placeholder="Your business" className="min-h-11 rounded-xl border border-white/15 bg-[#0b1724]/55 px-3 text-sm text-white placeholder:text-white/35 outline-none transition focus:border-[#7de4d9]"/></label>
-    <label className="grid gap-1.5 text-xs font-semibold text-white/70">Email<input required type="email" name="email" autoComplete="email" placeholder="you@example.com" className="min-h-11 rounded-xl border border-white/15 bg-[#0b1724]/55 px-3 text-sm text-white placeholder:text-white/35 outline-none transition focus:border-[#7de4d9]"/></label>
-    <label className="grid gap-1.5 text-xs font-semibold text-white/70">WhatsApp number<input required type="tel" name="phone" autoComplete="tel" placeholder="+91 98765 43210" className="min-h-11 rounded-xl border border-white/15 bg-[#0b1724]/55 px-3 text-sm text-white placeholder:text-white/35 outline-none transition focus:border-[#7de4d9]"/></label>
+    <label className="grid gap-1.5 text-sm font-semibold text-white/85">Your name<input required name="name" autoComplete="name" placeholder="Name" className="min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-3 text-base text-white placeholder:text-white/50 outline-none transition focus:border-[#7de4d9]"/></label>
+    <label className="grid gap-1.5 text-sm font-semibold text-white/85">Business name<input required name="business_name" autoComplete="organization" placeholder="Your business" className="min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-3 text-base text-white placeholder:text-white/50 outline-none transition focus:border-[#7de4d9]"/></label>
+    <label className="grid gap-1.5 text-sm font-semibold text-white/85">Email<input required type="email" name="email" autoComplete="email" placeholder="you@example.com" className="min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-3 text-base text-white placeholder:text-white/50 outline-none transition focus:border-[#7de4d9]"/></label>
+    <label className="grid gap-1.5 text-sm font-semibold text-white/85">WhatsApp number<input required type="tel" name="phone" autoComplete="tel" placeholder="+91 98765 43210" className="min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-3 text-base text-white placeholder:text-white/50 outline-none transition focus:border-[#7de4d9]"/></label>
     <label className="grid gap-1.5 text-xs font-semibold text-white/70 sm:col-span-2">What do you need help with?<select name="interest" defaultValue="" required className="min-h-11 rounded-xl border border-white/15 bg-[#0b1724]/70 px-3 text-sm text-white outline-none transition focus:border-[#7de4d9]"><option value="" disabled className="text-[#102a3d]">Choose a service or setup</option><option className="text-[#102a3d]">Website</option><option className="text-[#102a3d]">WhatsApp commerce</option><option className="text-[#102a3d]">Local discovery and social</option><option className="text-[#102a3d]">Setup pack</option><option className="text-[#102a3d]">Monthly plan</option><option className="text-[#102a3d]">Something else</option></select></label>
     {status === 'error' && <p className="sm:col-span-2 mb-0 text-sm text-[#ffb6b6]" role="alert">{errorMessage}</p>}
     <button disabled={status === 'sending'} type="submit" className="mt-1 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#7de4d9] px-5 font-bold text-[#123145] transition hover:bg-[#55c9c0] disabled:cursor-wait disabled:opacity-60 sm:col-span-2">{status === 'sending' ? 'Sending…' : 'Send enquiry'}{status !== 'sending' && <ArrowUpRight size={16}/>}</button>
@@ -584,26 +612,48 @@ export default function HomePage() {
         ogImage="/assets/onlinekardo-logo.jpeg"
       />
       <OrganizationSchema />
+      <WebsiteSchema />
+      <LocalBusinessSchema />
 
       {/* Immersive homepage hero */}
       <section id="homepage-hero" className={`relative isolate mt-3 min-h-[880px] overflow-hidden bg-[#082c50] pb-8 pt-36 text-white shadow-[0_26px_80px_rgba(6,31,61,.22)] transition-[margin,border-radius] duration-700 ease-out md:mt-5 md:min-h-[calc(100svh-40px)] md:pt-44 xl:mt-6 xl:min-h-[calc(100svh-48px)] ${heroGutter}`}>
-        <img src="https://images.unsplash.com/photo-1621868579917-560fc2c68ec0?auto=format&fit=crop&w=2600&q=90" alt="A sea turtle moving through clear blue ocean water"  className="absolute inset-0 -z-30 h-full w-full object-cover object-center motion-safe:animate-[hero-drift_24s_ease-in-out_infinite_alternate]" />
-        <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#071e42]/90 via-[#07547c]/64 to-[#057f9b]/40" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#052649]/90 via-[#073a63]/10 to-[#072b50]/35" />
-        <div className="absolute inset-0 -z-10 opacity-25 [background:radial-gradient(circle_at_75%_16%,rgba(134,244,239,.7),transparent_24%),radial-gradient(circle_at_13%_68%,rgba(89,190,235,.38),transparent_30%)]" />
-        <div className="absolute right-[10%] top-[20%] -z-10 h-72 w-72 rounded-full bg-cyan-300/20 blur-[100px] motion-safe:animate-soft-float" />
+        <div aria-hidden="true" className="absolute inset-0 z-0 bg-[#082c50]" />
+        <div aria-hidden="true" className="absolute inset-y-[10%] right-[2%] z-[1] hidden w-[56%] grid-cols-[1.1fr_.95fr_.95fr] grid-rows-2 gap-3 lg:grid xl:gap-4">
+          {heroBusinessPhotos.map((photo, index) => (
+            <figure key={photo.label} className={`group relative min-h-0 overflow-hidden rounded-[24px] border border-white/30 shadow-[0_18px_46px_rgba(0,0,0,.3)] ${index === 0 ? 'col-start-1 row-span-2 row-start-1' : index === 1 ? 'col-start-2 row-start-1' : index === 2 ? 'col-start-3 row-start-1' : index === 3 ? 'col-start-2 row-start-2' : 'col-start-3 row-start-2'}`}>
+              <img src={photo.src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#062846]/65 via-transparent to-[#062846]/5" />
+              <figcaption className="absolute bottom-3 left-3 rounded-full border border-white/45 bg-[#062846]/85 px-3 py-1.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-md xl:bottom-4 xl:left-4 xl:text-xs">{photo.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(90deg,#071e42_0%,rgba(7,30,66,.96)_35%,rgba(7,84,124,.55)_48%,rgba(7,84,124,.18)_62%,transparent_76%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#052649]/55 via-transparent to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] opacity-15 [background:radial-gradient(circle_at_75%_16%,rgba(134,244,239,.7),transparent_24%),radial-gradient(circle_at_13%_68%,rgba(89,190,235,.38),transparent_30%)]" />
+        <div aria-hidden="true" className="absolute right-[10%] top-[20%] z-[3] hidden h-72 w-72 rounded-full bg-cyan-300/20 blur-[100px] motion-safe:animate-soft-float lg:block" />
         <div className="container relative z-10 flex min-h-[610px] flex-col justify-center px-4 pb-20 md:min-h-[620px] md:px-12 lg:px-16 xl:min-h-[650px]">
+          <div className="relative z-10 lg:max-w-[56%]">
           <div className="mb-6 inline-flex w-fit items-center gap-3 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-cyan-100 backdrop-blur-md md:text-xs">
             <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#71f0dd] opacity-60 motion-reduce:animate-none"/><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#71f0dd]"/></span>
             Digital foundations for local business
           </div>
-          <h1 className="!mb-7 !max-w-[1280px] !font-display !text-[clamp(3.15rem,9.8vw,9rem)] !leading-[.86] !tracking-[-.085em] !text-white">Make your business<br className="hidden sm:block"/> <span className="text-[#a2f5eb]">easy to find.</span></h1>
+          <h1 className="!mb-7 !max-w-[1280px] !font-display !text-[clamp(3.15rem,7.5vw,7rem)] !leading-[.9] !tracking-[-.085em] !text-white">Make your business<br className="hidden sm:block"/> <span className="text-[#a2f5eb]">easy to find.</span></h1>
           <p className="!mb-8 !max-w-[760px] !text-lg !leading-relaxed !text-white/85 md:!text-2xl">A confident website, simple ways to enquire and the right details in the right places — brought together in one clear digital setup.</p>
+          <div className="mb-7 grid grid-cols-2 gap-2 md:gap-3 lg:hidden" aria-label="Indian small businesses we help">
+            {heroBusinessPhotos.map((photo, index) => (
+              <figure key={photo.label} className={`relative aspect-[1.7/1] overflow-hidden rounded-xl border border-white/35 shadow-lg ${index === 4 ? 'col-span-2 lg:col-span-1' : ''}`}>
+                <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#062846]/65 to-transparent" />
+                <figcaption className="absolute bottom-2 left-2 right-2 truncate rounded-md bg-[#062846]/85 px-2 py-1 text-[9px] font-bold tracking-wide text-white backdrop-blur-sm">{photo.label}</figcaption>
+              </figure>
+            ))}
+          </div>
           <div className="flex flex-wrap items-center gap-3 md:gap-4">
             <button className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#63d6c8] px-7 py-4 text-sm font-extrabold text-[#062d43] shadow-[0_12px_35px_rgba(4,24,49,.24)] transition duration-300 hover:-translate-y-1 hover:bg-[#91f0e2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:px-9 md:text-base" onClick={() => openEnquiry('General enquiry')}>Let&apos;s talk <ArrowUpRight size={18}/></button>
             <Link to="/services" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-white/55 bg-white/[.08] px-7 py-4 text-sm font-bold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:px-9 md:text-base">Explore services <ArrowUpRight size={17}/></Link>
           </div>
           <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/80 md:text-base"><Check size={16} className="text-[#91f0e2]"/><span>Clear scope</span><span className="text-white/35">/</span><span>Upfront pricing from <b className="text-white">₹499</b></span><span className="text-white/35">/</span><span>Built for phones first</span></div>
+          </div>
         </div>
         <div className="container relative z-10 mt-2 px-4 md:px-12 lg:px-16">
           <div className="border-t border-white/30 pt-5 md:pt-6">
@@ -632,7 +682,7 @@ export default function HomePage() {
             <span className="eyebrow mb-2 inline-block text-[#75e8db]">Your digital toolkit</span>
             <h2 className="font-display text-2xl font-semibold tracking-[-.04em] md:text-3xl">Set up for platforms people already use.</h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-white/65">We help connect your business presence across discovery, conversations, social and payments.</p>
+          <p className="max-w-md text-sm leading-relaxed text-white">We help connect your business presence across discovery, conversations, social and payments.</p>
         </div>
         <div className="brand-marquee-mask space-y-3" aria-hidden="true">
           {[false, true].map((reverse, row) => {
@@ -649,7 +699,7 @@ export default function HomePage() {
       <section className="services-pillars bg-[#eff6f8] py-20 md:py-28 lg:py-32">
         <div className="container">
           <div className="mb-12 lg:mb-16 max-w-3xl">
-            <span className="eyebrow inline-block mb-4 text-[#087b87]">What we do</span>
+            <span className="eyebrow inline-block mb-4 text-[#087b87]">What we offer</span>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[0.98] tracking-[-0.065em] text-[#132c3d] mb-4">
               Everything your digital presence needs.<br /><span className="text-[#087b87]">Under one partner.</span>
             </h2>

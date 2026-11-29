@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { formspreeEndpoint } from '../config'
+import { SEO, FAQSchema } from '../components/SEO'
 
 const money = (value: number | string): string => `₹${Number(value).toLocaleString('en-IN')}`
 
@@ -142,8 +143,34 @@ export default function ContactPage() {
     }
   }
 
+  const faqs = [
+    { question: 'What information should I include in my enquiry?', answer: 'Your name, business name, phone/WhatsApp, email, what your business does, and which services or packs you are interested in. The more detail you share, the better we can prepare for our conversation.' },
+    { question: 'How long does it take to get a response?', answer: 'We typically respond within one business day. If you need urgent help, you can also message us directly on WhatsApp at +91 91879 43361.' },
+    { question: 'Is there any obligation after I submit an enquiry?', answer: 'No. The enquiry is free and comes with no obligation. We will share a clear, fixed proposal after understanding your needs, and you decide whether to proceed.' },
+    { question: 'Can I book a call directly?', answer: 'Yes, after your enquiry we will share available slots for a discovery call, or you can request a specific time that works for you.' },
+    { question: 'What if I am not sure which service I need?', answer: 'That is exactly what the free audit is for. Select "General enquiry" or tell us what you are trying to achieve, and we will recommend the right starting point.' },
+  ]
+
   return (
     <div className="page-wrapper">
+      <SEO
+        title="Contact OnlineKarDo — Start Your Free Audit"
+        description="Get a free, no-obligation audit of your current website or a fixed proposal for a new build. Tell us what you do and we will help you get online."
+        canonical="/contact"
+        structuredData={{
+          '@type': 'ContactPage',
+          name: 'Contact OnlineKarDo',
+          description: 'Get a free audit or fixed proposal for your business website, WhatsApp commerce, or local discovery setup.',
+          mainEntity: {
+            '@type': 'Organization',
+            name: 'OnlineKarDo',
+            url: 'https://onlinekardo.com',
+            telephone: '+91-91879-43361',
+            email: 'support@onlinekardo.com',
+          },
+        }}
+      />
+      <FAQSchema faqs={faqs} />
       <section className="page-hero page-hero--contact !bg-[#e2f5f5] !py-24 md:!py-32">
         <div className="container !max-w-6xl !text-left">
           <span className="eyebrow !text-[#087b87]">Your next step starts here</span>
