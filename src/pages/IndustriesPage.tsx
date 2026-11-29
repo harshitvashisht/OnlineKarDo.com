@@ -238,7 +238,7 @@ const faqs = [
   },
   {
     question: 'How do I know you\'re credible?',
-    answer: 'Check the third-party platforms buyers use: verified reviews on Clutch, GoodFirms, G2, Trustpilot, Google, plus case studies you can read in full. Real per-platform scores, not a uniform five stars.'
+    answer: 'Check the third-party platforms buyers use: verified reviews on Clutch, GoodFirms, G2, Trustpilot and Google, plus detailed service information and clear project outcomes. Real per-platform scores, not a uniform five stars.'
   },
   {
     question: 'How do we get started?',

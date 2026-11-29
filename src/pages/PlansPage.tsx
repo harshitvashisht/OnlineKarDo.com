@@ -161,7 +161,7 @@ export default function PacksPage() {
       <SEO
         title="Setup Packs — Fixed-Price Digital Packs | OnlineKarDo"
         description="Choose from 3 fixed-price digital packs: Starter (₹2,999), Business (₹4,999), Seller (₹6,999), plus monthly care plans from ₹499. Clear scope and upfront pricing."
-        canonical="/packs"
+        canonical="/plans"
       />
       <style>{styles}</style>
 

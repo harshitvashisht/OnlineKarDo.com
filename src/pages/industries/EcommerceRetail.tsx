@@ -167,7 +167,7 @@ function Marquee({ children, duration = 40, reverse = false }: { children: React
 function CheckoutCompare() {
   const [pos, setPos] = useState(50)
   const field = (t: string, dim = false) => (
-    <div className={`rounded-lg border px-3 py-2 text-xs ${dim ? 'border-[#e5e7eb] bg-[#f3f4f6] text-[#9ca3af]' : 'border-[#d1d5db] bg-white text-[#6b7280]'}`}>{t}</div>
+    <div key={t} className={`rounded-lg border px-3 py-2 text-xs ${dim ? 'border-[#e5e7eb] bg-[#f3f4f6] text-[#9ca3af]' : 'border-[#d1d5db] bg-white text-[#6b7280]'}`}>{t}</div>
   )
   return (
     <div className="relative h-[430px] select-none overflow-hidden rounded-[28px] border border-white/10 bg-[#f4f6f8] shadow-[0_30px_70px_rgba(0,0,0,.35)]">

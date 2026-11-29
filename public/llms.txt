@@ -1,0 +1,30 @@
+# OnlineKarDo
+
+> OnlineKarDo helps Indian small businesses build a clear digital presence through practical websites, WhatsApp commerce, local discovery, and social setup.
+
+## Main pages
+
+- [Home](https://onlinekardo.com/): Digital setup services for small businesses in India.
+- [How it works](https://onlinekardo.com/how): The process from choosing a setup to launch and handoff.
+- [Plans](https://onlinekardo.com/plans): Fixed-scope setup packs and monthly support plans.
+- [Services](https://onlinekardo.com/services): Individual digital setup services and pricing.
+- [Industries](https://onlinekardo.com/industries): Digital setup guidance for different business sectors.
+- [Contact](https://onlinekardo.com/contact): Contact OnlineKarDo about a business setup.
+
+## Service areas
+
+- [Web development](https://onlinekardo.com/web-development): Business websites, domain and business email setup, and basic search readiness.
+- [WhatsApp commerce](https://onlinekardo.com/whatsapp-commerce): WhatsApp Business profiles, product catalogues, menus, and order enquiries.
+- [Local discovery](https://onlinekardo.com/local-discovery): Google Business Profile and social profile setup for local businesses.
+
+## Industry pages
+
+- [E-commerce and retail](https://onlinekardo.com/industries/ecommerce-retail)
+- [Healthcare](https://onlinekardo.com/industries/healthcare)
+- [Real estate](https://onlinekardo.com/industries/real-estate)
+- [Restaurants and hospitality](https://onlinekardo.com/industries/restaurants-hospitality)
+- [Professional services](https://onlinekardo.com/industries/professional-services)
+- [Consulting](https://onlinekardo.com/industries/consulting)
+- [Education and training](https://onlinekardo.com/industries/education-training)
+
+For the complete URL inventory, see [sitemap.xml](https://onlinekardo.com/sitemap.xml).

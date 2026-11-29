@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check, Menu, X, ShoppingBag, HeartPulse, House, Utensils, Briefcase, GraduationCap, GraduationCap as GradCap } from 'lucide-react'
-import { BrowserRouter, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
+import { BrowserRouter, StaticRouter, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { formspreeEndpoint } from './config'
 import HomePage from './pages/HomePage'
@@ -9,7 +9,6 @@ import PlansPage from './pages/PlansPage'
 import ServicesPage from './pages/ServicesPage'
 import ServiceDetailPage from './pages/ServiceDetailPage'
 import CategoryPage from './pages/CategoryPage'
-import CaseStudyPage from './pages/CaseStudyPage'
 import FineprintPage from './pages/FineprintPage'
 import ContactPage from './pages/ContactPage'
 import IndustriesPage from './pages/IndustriesPage'
@@ -384,7 +383,7 @@ function EnquiryModal({ offer, businessType, onClose }: EnquiryModalProps) {
   )
 }
 
-function AppContent() {
+export function AppContent() {
   const [toast, setToast] = useState('')
   const [enquiryOffer, setEnquiryOffer] = useState('')
   const [enquiryBusiness, setEnquiryBusiness] = useState('')
@@ -434,7 +433,6 @@ function AppContent() {
           <Route path="/web-development" element={<CategoryPage category="web-development" />} />
           <Route path="/whatsapp-commerce" element={<CategoryPage category="whatsapp-commerce" />} />
           <Route path="/local-discovery" element={<CategoryPage category="local-discovery" />} />
-          <Route path="/case-studies/:slug" element={<CaseStudyPage />} />
           <Route path="/services/:id" element={<ServiceDetailPage services={services} />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/fineprint" element={<FineprintPage />} />
@@ -457,6 +455,18 @@ export default function App() {
           <AppContent />
         </EnquiryProvider>
       </BrowserRouter>
+    </HelmetProvider>
+  )
+}
+
+export function StaticApp({ location, helmetContext }: { location: string; helmetContext: object }) {
+  return (
+    <HelmetProvider context={helmetContext}>
+      <StaticRouter location={location}>
+        <EnquiryProvider>
+          <AppContent />
+        </EnquiryProvider>
+      </StaticRouter>
     </HelmetProvider>
   )
 }

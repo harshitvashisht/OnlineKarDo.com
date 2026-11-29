@@ -184,7 +184,7 @@ const SERVICE_CONTENT: Record<string, {
       { title: 'Home Page with Full Sections', description: 'Hero, value props, featured services, testimonials, CTA banner.', icon: 'Home' },
       { title: 'About / Story Page', description: 'Mission, values, team bios, timeline, certifications.', icon: 'Users' },
       { title: 'Services / Products Page', description: 'Filterable grid, detail modals, enquiry per service.', icon: 'Layers' },
-      { title: 'Custom 4th Page (Your Choice)', description: 'Blog, Portfolio, Case Studies, Team, FAQ, or Gallery.', icon: 'Diamond' },
+      { title: 'Custom 4th Page (Your Choice)', description: 'Blog, Team, FAQ, or Gallery.', icon: 'Diamond' },
       { title: 'Contact Page', description: 'Form, map, hours, multiple locations, department routing.', icon: 'MapPin' },
       { title: 'CMS for Easy Updates', description: 'Edit text, swap images, publish posts — no developer needed.', icon: 'Rocket' },
       { title: 'Blog System (Optional)', description: 'Categories, tags, author bios, related posts, SEO fields.', icon: 'Globe' },

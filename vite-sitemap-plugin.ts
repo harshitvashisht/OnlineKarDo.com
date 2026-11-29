@@ -41,33 +41,6 @@ const serviceIds = [
   'basic-seo-setup',
 ]
 
-const caseStudySlugs = [
-  'bakery-one-page-website',
-  'clinic-three-page-website',
-  'garment-shop-whatsapp-catalogue',
-  'cafe-digital-menu-qr',
-  'restaurant-payment-links',
-  'supermarket-google-business-profile',
-  'salon-instagram-setup',
-  'home-kitchen-whatsapp-ordering',
-  'handmade-gifts-link-in-bio',
-  'event-decor-facebook-page',
-  'ac-repair-domain-email',
-  'yoga-studio-basic-seo',
-  'homestay-website-redesign',
-  'dental-clinic-google-business',
-  'hardware-store-whatsapp-catalogue',
-  'nursery-farm-produce-menu',
-  'pg-hostel-payment-links',
-  'school-website-redesign',
-  'coaching-centre-whatsapp-ordering',
-  'builder-website-redesign',
-  'showroom-digital-catalogue',
-  'gym-instagram-setup',
-  'photographer-link-in-bio',
-  'florist-facebook-page',
-]
-
 export function sitemapPlugin() {
   return {
     name: 'sitemap-plugin',
@@ -91,12 +64,6 @@ export function sitemapPlugin() {
           changefreq: 'monthly',
           priority: '0.7',
         })),
-        ...caseStudySlugs.map(slug => ({
-          url: `${BASE_URL}/case-studies/${slug}`,
-          lastmod: today,
-          changefreq: 'monthly',
-          priority: '0.6',
-        })),
       ]
 
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -113,7 +80,13 @@ ${sitemapUrls.map(u => `  <url>
       const robots = `User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
@@ -123,6 +96,15 @@ User-agent: CCBot
 Allow: /
 
 User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: PerplexityBot

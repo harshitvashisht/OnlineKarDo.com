@@ -22,7 +22,9 @@ export function SEO({
   noIndex = false,
 }: SEOProps) {
   const siteName = 'OnlineKarDo'
-  const fullTitle = `${title} | ${siteName}`
+  const fullTitle = title.toLowerCase().endsWith(`| ${siteName.toLowerCase()}`)
+    ? title
+    : `${title} | ${siteName}`
   const baseUrl = 'https://onlinekardo.com'
   const url = canonical ? `${baseUrl}${canonical}` : baseUrl
   const imageUrl = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`

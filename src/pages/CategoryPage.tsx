@@ -1,7 +1,6 @@
 import { ArrowLeft, ArrowUpRight, Check, MapPin, MessageCircle, Monitor, PenTool, Code2, Sparkles, LifeBuoy, ShoppingBag, HeartPulse, House, Utensils, Briefcase, Store, GraduationCap } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SEO } from '../components/SEO'
-import { caseStudies } from '../data/caseStudies'
 
 type CategoryService = { id: string; title: string; price: number; summary: string; impact: string }
 type CategoryContent = {
@@ -114,7 +113,11 @@ export default function CategoryPage({ category }: { category: string }) {
   if (!content) return <main className="container py-24"><h1 className="font-display text-4xl text-[#132c3d]">This category was not found.</h1><Link to="/" className="mt-6 inline-flex items-center gap-2 font-bold text-[#087b87]">Back home <ArrowLeft size={16}/></Link></main>
 
   return <>
-    <SEO title={`${content.eyebrow} | OnlineKarDo`} description={content.intro}/>
+    <SEO
+      title={`${content.eyebrow} | OnlineKarDo`}
+      description={content.intro}
+      canonical={`/${category}`}
+    />
     <main className="overflow-hidden">
       <section className="relative isolate overflow-hidden bg-[#082c50] py-20 text-white md:py-28">
         <div className={`absolute inset-0 -z-10 bg-gradient-to-br ${content.accent} opacity-30`}/><div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071e42]/90 via-[#07547c]/70 to-[#057f9b]/40"/>
@@ -126,33 +129,6 @@ export default function CategoryPage({ category }: { category: string }) {
       <section className="bg-[#f4f8fa] py-16 md:py-24"><div className="container grid gap-8 lg:grid-cols-[.7fr_1.3fr]"><div><span className="text-xs font-bold uppercase tracking-[.16em] text-[#087b87]">Built around outcomes</span><h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-.05em] text-[#132c3d] md:text-4xl">Small details.<br/>A stronger presence.</h2><p className="mt-4 leading-relaxed text-[#536a78]">Every setup is shaped around the way your customers find you, understand your offer and get in touch.</p></div><div className="grid gap-3 sm:grid-cols-2">{content.benefits.map((benefit, index)=><div key={benefit} className="flex items-center gap-3 rounded-2xl border border-[#dce8ec] bg-white p-4 shadow-sm"><span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${content.accent} text-white`}><Check size={17}/></span><span className="font-semibold text-[#234154]">{benefit}</span><span className="ml-auto text-xs font-bold text-[#9aabb4]">0{index+1}</span></div>)}</div><div className="rounded-[26px] bg-[#101c29] p-7 text-white sm:col-span-2 md:flex md:items-center md:justify-between md:p-9"><div><span className="text-xs font-bold uppercase tracking-[.16em] text-[#7de4d9]">Made for your business</span><h3 className="mt-2 font-display text-2xl font-semibold">Want to discuss this setup?</h3></div><Link to="/contact" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#65d9cd] px-6 py-3 font-bold text-[#102a3d] md:mt-0">Talk to our team <ArrowUpRight size={16}/></Link></div></div></section>
       <OverviewSections category={category} content={content} />
       <section className="bg-white py-16 md:py-24"><div className="container"><div className="mb-10 max-w-2xl"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#087b87]">Service categories</span><h2 className="mt-3 font-display text-3xl font-semibold tracking-[-.05em] text-[#132c3d] md:text-5xl">What this setup can include.</h2><p className="mt-4 leading-relaxed text-[#536a78]">Explore the building blocks below to see how each one can help your business and what the demo looks like.</p></div><div className="grid gap-4 md:grid-cols-2">{content.services.map((service,index)=><article key={service.id} className="group rounded-[24px] border border-[#dce8ec] bg-gradient-to-br from-[#f4fafb] to-white p-6 transition hover:-translate-y-1 hover:border-[#63d6c8] hover:shadow-[0_20px_55px_rgba(19,44,61,.1)] md:p-7"><div className="flex items-center justify-between"><span className={`grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br ${content.accent} font-bold text-white`}>{content.label.slice(0,1)}{index+1}</span><span className="font-display text-lg font-bold text-[#132c3d]">₹{service.price.toLocaleString('en-IN')}</span></div><h3 className="mt-5 font-display text-xl font-semibold text-[#132c3d]">{service.title}</h3><p className="mt-2 text-sm leading-relaxed text-[#536a78]">{service.summary}</p><div className="mt-5 border-t border-[#e7eef1] pt-4"><small className="font-bold uppercase tracking-[.12em] text-[#087b87]">Business impact</small><p className="mt-1 text-sm leading-relaxed text-[#536a78]">{service.impact}</p></div><Link to={`/services/${service.id}`} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#102f48] px-5 py-3 text-sm font-bold text-white transition group-hover:bg-[#087b87]">See details &amp; demo <ArrowUpRight size={15}/></Link></article>)}</div></div></section>
-      <section className="bg-[#edf7f7] py-16 md:py-24" aria-labelledby="category-cases-title">
-        <div className="container">
-          <div className="mb-10 max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[.16em] text-[#087b87]">Example project stories</span>
-            <h2 id="category-cases-title" className="mt-3 font-display text-3xl font-semibold tracking-[-.05em] text-[#132c3d] md:text-5xl">See how this can work in practice.</h2>
-            <p className="mt-4 leading-relaxed text-[#536a78]">Six example projects based on common needs across businesses in this service area.</p>
-          </div>
-          <div className="space-y-7">
-            {caseStudies.filter(study => study.category === category).map((study, index) => (
-              <Link key={study.slug} to={`/case-studies/${study.slug}`} className={`case-study-showcase group ${index % 2 === 1 ? 'case-study-showcase-reverse' : ''}`}>
-                <div className="case-study-showcase-image"><img src={study.image} alt={study.imageAlt} loading="lazy"/><span className="case-study-image-label">Example project · {study.business}</span></div>
-                <div className={`case-study-showcase-copy bg-gradient-to-br ${content.accent}`}>
-                  <span className="text-xs font-bold uppercase tracking-[.16em] text-white/75">Example project 0{index + 1}</span>
-                  <h3 className="mt-4 font-display text-2xl font-semibold leading-tight text-white md:text-4xl">{study.business} — {study.title}</h3>
-                  <p className="mt-5 leading-relaxed text-white/85">{study.context}</p>
-                  <p className="mt-4 leading-relaxed text-white/80">{study.approach}</p>
-                  <div className="case-study-before-after mt-5">
-                    <div><span>Before</span><p>{study.before}</p></div>
-                    <div><span>After</span><p>{study.after}</p></div>
-                  </div>
-                  <span className="case-study-view-link mt-7 inline-flex items-center gap-3 font-bold uppercase tracking-[.1em] text-white">View case study <ArrowUpRight size={18} className="transition group-hover:translate-x-1 group-hover:-translate-y-1"/></span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </main>
   </>
 }

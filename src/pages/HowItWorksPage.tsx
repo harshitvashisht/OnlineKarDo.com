@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom'
 import { useEnquiry } from '../context/EnquiryContext'
 import { SEO } from '../components/SEO'
 
-/* ---------- Photos (free to use, Burst by Shopify). Swap for your own paths any time. ---------- */
-const burst = (slug: string) => `https://burst.shopifycdn.com/photos/${slug}.jpg?width=1200&format=pjpg&exif=0&iptc=0`
+/* ---------- Business workflow and digital product photos from Pexels ---------- */
+const pexels = (path: string) => `https://images.pexels.com/photos/${path}?auto=compress&cs=tinysrgb&w=1400`
 
 /* ---------- Data ---------- */
 const TEAL = '#087b87'
@@ -13,7 +13,7 @@ const TEAL = '#087b87'
 const processSteps = [
   {
     number: '01', title: 'Free Audit', subtitle: 'We diagnose before we prescribe', icon: Search, accent: '#087b87',
-    image: burst('shop-owner-gets-ready'), imageAlt: 'Shop owner checking the storefront before opening',
+    image: pexels('12969403/pexels-photo-12969403.jpeg'), imageAlt: 'Website analytics dashboard with traffic and performance data on a laptop',
     description: 'We review your current website, WhatsApp presence, Google Business Profile and social profiles. You get a specific, prioritised findings document: what is working, what is leaking, and what to fix first.',
     deliverables: [
       { label: 'Website performance and conversion check', icon: TrendingUp },
@@ -26,7 +26,7 @@ const processSteps = [
   },
   {
     number: '02', title: 'Strategy & Scope', subtitle: 'One plan, one owner, no ambiguity', icon: FileText, accent: '#e36a27',
-    image: burst('business-owner-working-on-online-store'), imageAlt: 'Business owner planning an online store on a laptop',
+    image: pexels('15635240/pexels-photo-15635240/free-photo-of-notes-in-a-calendar.jpeg'), imageAlt: 'Content strategy notes and milestones laid out in a desk planner',
     description: 'Your lead turns the audit into a scoped plan: which pack, which services, what content you provide, what we build, and when each milestone ships. A fixed scope and timeline you can approve.',
     deliverables: [
       { label: 'Selected pack and add-on services', icon: Layers },
@@ -39,7 +39,7 @@ const processSteps = [
   },
   {
     number: '03', title: 'Design & Build', subtitle: 'Specialists working in parallel', icon: PenTool, accent: '#779166',
-    image: burst('store-owners-hands-typing-away'), imageAlt: 'Hands typing on a laptop while building an online store',
+    image: pexels('34804003/pexels-photo-34804003/free-photo-of-modern-workspace-with-laptop-and-code-display.jpeg'), imageAlt: 'Website code displayed on a laptop beside a notebook and workspace tools',
     description: 'Your web specialist builds the site, your commerce specialist sets up WhatsApp catalogue and flows, and your local specialist sets up your Google profile. Your lead coordinates and reviews each milestone with you.',
     deliverables: [
       { label: 'Wireframes to finished designs', icon: MousePointer },
@@ -53,7 +53,7 @@ const processSteps = [
   },
   {
     number: '04', title: 'Launch & QA', subtitle: 'Zero surprises at go-live', icon: Rocket, accent: '#d5a64b',
-    image: burst('a-happy-store-owner-opens-for-the-day'), imageAlt: 'Shop owner turning the sign to open',
+    image: pexels('7190944/pexels-photo-7190944.jpeg'), imageAlt: 'Laptop showing a finished online checkout flow ready for launch testing',
     description: 'Every launch goes through a pre-flight checklist: speed, mobile layout, accessibility basics, SEO setup, redirects, analytics and a full test of your WhatsApp flows. You approve, then we launch.',
     deliverables: [
       { label: 'Speed and mobile performance check', icon: TrendingUp },
@@ -67,7 +67,7 @@ const processSteps = [
   },
   {
     number: '05', title: 'Grow & Support', subtitle: 'The work compounds after launch', icon: BarChart, accent: '#1f6f8b',
-    image: burst('photo-of-people-shopping-in-a-clothing-store'), imageAlt: 'Customers shopping in a busy store',
+    image: pexels('5466250/pexels-photo-5466250.jpeg'), imageAlt: 'Laptop showing business analytics and revenue charts for ongoing growth review',
     description: 'We don\'t disappear after launch. Monthly plans keep your website cared for and your social content moving, so your business stays fresh without you chasing it.',
     deliverables: [
       { label: 'Uptime checks and backups', icon: Shield },
@@ -76,7 +76,7 @@ const processSteps = [
       { label: 'Captions and scheduling', icon: Clock },
       { label: 'Website care alongside posts', icon: Zap },
     ],
-    timeline: 'Ongoing, billed monthly', cta: 'View monthly plans', href: '/monthly',
+    timeline: 'Ongoing, billed monthly', cta: 'View monthly plans', href: '/plans',
   },
 ]
 
@@ -265,10 +265,10 @@ export default function HowItWorksPage() {
 
           <div className="relative mx-auto hidden h-[440px] w-full max-w-[460px] lg:block">
             <div className="hw-float absolute left-0 top-4 h-80 w-64 overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,.35)]">
-              <Photo src={burst('person-browses-clothing-racks-in-a-store')} alt="Customer browsing clothing racks in a local store" className="h-full w-full" />
+              <Photo src={pexels('7621352/pexels-photo-7621352.jpeg')} alt="Laptop displaying an online store product page" className="h-full w-full" />
             </div>
             <div className="hw-float absolute bottom-0 right-0 h-64 w-64 overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,.35)]" style={{ animationDelay: '-3s' }}>
-              <Photo src={burst('person-shops-in-a-clothing-store')} alt="Person shopping in a clothing store" className="h-full w-full" />
+              <Photo src={pexels('29502371/pexels-photo-29502371/free-photo-of-digital-shopping-on-laptop-and-smartphone.jpeg')} alt="Laptop and smartphone showing an online shopping experience" className="h-full w-full" />
             </div>
             <div className="absolute right-2 top-0 rounded-2xl bg-white px-4 py-3 text-[#102a3d] shadow-xl">
               <p className="text-xs font-semibold text-[#5e6b76]">Step 1 is</p>
@@ -346,7 +346,7 @@ export default function HowItWorksPage() {
               </article>
             )
           })}
-          <p className="text-center text-xs text-[#6b7782]">*Delivery targets begin after complete business details and required account approvals. Third-party verification can take longer. Photos via Burst by Shopify.</p>
+          <p className="text-center text-xs text-[#6b7782]">*Delivery targets begin after complete business details and required account approvals. Third-party verification can take longer. Photos via Pexels.</p>
         </div>
       </section>
 
@@ -403,9 +403,13 @@ export default function HowItWorksPage() {
             <h2 className="text-4xl font-bold tracking-[-.04em] text-[#102a3d] md:text-5xl">What we need from you.</h2>
             <p className="mt-4 text-lg text-[#5e6b76]">The faster you share, the faster we ship. Most businesses have much of this ready already, and we help organise the rest.</p>
           </Reveal>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
             {whatYouProvide.map((cat, i) => (
-              <Reveal key={cat.title} delay={i * 80} className="h-full">
+              <Reveal
+                key={cat.title}
+                delay={i * 80}
+                className={`h-full ${i < 3 ? 'lg:col-span-2' : i === 3 ? 'lg:col-span-2 lg:col-start-2' : 'lg:col-span-2 lg:col-start-4'} ${i === 4 ? 'md:col-span-2 md:mx-auto md:w-1/2 lg:mx-0 lg:w-auto' : ''}`}
+              >
                 <article className="group h-full rounded-[24px] border border-[#e0eaee] bg-white p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_54px_rgba(16,42,61,.12)]" style={{ borderTop: `4px solid ${cat.accent}` }}>
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: `${cat.accent}22` }}>
                     <cat.icon size={24} style={{ color: cat.accent }} />

@@ -508,7 +508,7 @@ export default function ProfessionalServicesPage() {
             ))}
             <Reveal delay={7 * 55} className="h-full">
               <article className="flex h-full flex-col justify-between rounded-[24px] p-6 text-white" style={{ background: `linear-gradient(145deg, ${DEEP}, ${ACCENT})` }}>
-                <div><p className="text-xs font-bold uppercase tracking-wider text-white/70">Looking for strategy firms?</p><p className="mt-2 text-xl font-bold">Consulting firms have a dedicated page.</p><p className="mt-2 text-sm text-white/75">Positioning, case studies and discovery-call paths for advisory businesses.</p></div>
+                <div><p className="text-xs font-bold uppercase tracking-wider text-white/70">Looking for strategy firms?</p><p className="mt-2 text-xl font-bold">Consulting firms have a dedicated page.</p><p className="mt-2 text-sm text-white/75">Positioning, project outcomes and discovery-call paths for advisory businesses.</p></div>
                 <Link to="/industries/consulting" className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold" style={{ color: MINT }}>See consulting <ArrowRight size={14} /></Link>
               </article>
             </Reveal>

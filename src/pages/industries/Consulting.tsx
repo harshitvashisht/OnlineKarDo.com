@@ -28,7 +28,7 @@ const MINT = '#55c9c0'
 /* ---------- Data ---------- */
 const doubts = [
   { stage: 'Anonymous research', quote: '“Are these people even credible?”', answer: 'Sharp positioning and proof above the fold, so the first read passes the test in seconds.', confidence: 20 },
-  { stage: 'Silent evaluation', quote: '“Do they actually understand my problem?”', answer: 'Named frameworks and sector case studies that show you have solved this exact problem before.', confidence: 40 },
+  { stage: 'Silent evaluation', quote: '“Do they actually understand my problem?”', answer: 'Named frameworks and sector expertise that show you understand this problem.', confidence: 40 },
   { stage: 'Building a shortlist', quote: '“Who do I trust enough to actually call?”', answer: 'Partner bios with real credentials and outcomes that make you the safe choice.', confidence: 60 },
   { stage: 'Internal consensus', quote: '“Can I defend this to my board?”', answer: 'Shareable depth, such as a short summary PDF, so every stakeholder can see why you are the right firm.', confidence: 80 },
   { stage: 'The reach-out', quote: '“Is starting a conversation low-risk?”', answer: 'A frictionless book-a-call path, plus WhatsApp and an assistant that responds even when no one is at the desk.', confidence: 100 },
@@ -36,7 +36,7 @@ const doubts = [
 
 const engine = [
   { icon: Target, title: 'Positioning that says exactly who you help and how', text: 'We pull out your point of view, frameworks and ideal-client focus, then say it plainly above the fold. Specific beats broad, and niche clarity is also what makes you easy to find and easy to recommend.' },
-  { icon: FileText, title: 'Proof that does the selling', text: 'A reusable case-study system with measurable results and recognisable sectors, not vanity claims. Logos, named industries and short outcome snippets placed exactly where buyers hesitate.' },
+  { icon: FileText, title: 'Proof that does the selling', text: 'A clear outcomes section with credible metrics and recognizable sectors, placed where buyers need reassurance.' },
   { icon: Lightbulb, title: 'A thought-leadership hub, not a blog graveyard', text: 'A structured insights area that surfaces your best thinking, built so it can rank in search and be cited. Good writing on a badly organised site never gets found.' },
   { icon: Users, title: 'Partner and team credibility', text: 'In consulting, the people are the product. Leadership bios that carry authority and build confidence with several stakeholders at once.' },
   { icon: CalendarCheck, title: 'A frictionless path to a conversation', text: 'Clear, repeated calls to book a discovery call, short smart forms and qualification that respects a senior buyer’s time.' },
@@ -44,12 +44,12 @@ const engine = [
 ]
 
 const segments = [
-  { name: 'Management & strategy consulting', text: 'Make methodologies and outcomes tangible with framework explainers and case studies that help several stakeholders reach consensus faster.', icon: Briefcase, image: IMG.management },
+  { name: 'Management & strategy consulting', text: 'Make methodologies and outcomes tangible with framework explainers and service guides that help several stakeholders reach consensus faster.', icon: Briefcase, image: IMG.management },
   { name: 'Boutique advisory firms', text: 'Sharp, distinctive sites that position a small firm as the obvious specialist and turn referrals into inbound enquiries.', icon: Target, image: IMG.boutique },
   { name: 'IT & technology consulting', text: 'Prove technical depth without losing non-technical decision-makers: credentials, partner status and plain-language outcomes.', icon: Layers, image: IMG.it },
   { name: 'Financial, CA & fractional CFO advisory', text: 'Trust-first sites that lead with credentials, named outcomes and a low-pressure path to a discovery call.', icon: LineChart, image: IMG.financial },
   { name: 'HR & people consulting', text: 'Humanise your approach, evidence your frameworks and make booking a conversation effortless for busy leaders.', icon: Users, image: IMG.hr },
-  { name: 'Operations & transformation', text: 'Translate abstract offerings into clear service stories, outcome-led case studies and a structured content hub.', icon: Globe, image: IMG.ops },
+  { name: 'Operations & transformation', text: 'Translate abstract offerings into clear service stories, measurable outcomes and a structured content hub.', icon: Globe, image: IMG.ops },
   { name: 'Independent & solo consultants', text: 'Personal yet authoritative sites that reduce perceived risk, with trust signals and thought leadership woven through.', icon: UserRound, image: IMG.solo },
 ]
 
@@ -62,14 +62,14 @@ const alsoExplore = [
 const steps = [
   { n: '01', title: 'Audit & discovery', text: 'A free audit of your site, or of your positioning if you’re new: what converts, what leaks and where credibility breaks down. We pull out your frameworks, ideal client and differentiation.' },
   { n: '02', title: 'Positioning & scoping', text: 'We turn your intellectual capital into clear messaging and a site structure matched to how buyers evaluate, then scope the build, platform and integrations.' },
-  { n: '03', title: 'Design & build', text: 'Brand, pages, insights hub, case-study system and conversion paths designed and built in parallel, with accessibility included from the start.' },
+  { n: '03', title: 'Design & build', text: 'Brand, pages, insights hub, project-outcome sections and conversion paths designed and built in parallel, with accessibility included from the start.' },
   { n: '04', title: 'Launch, measure & optimise', text: 'We launch, connect analytics and your CRM, and keep improving conversion, so the site grows with your firm instead of ending at go-live.' },
 ]
 
 const faqs: [string, string][] = [
   ['How much does a website for a consulting firm cost?', 'It depends on scope. A solo consultant can start with our Business Digital Pack from ₹4,999, while a strategic, custom build with content, integrations and an assistant costs more. Because one won engagement is often worth far more than the site, we scope after a free audit and give a fixed, itemised proposal.'],
   ['How long does it take?', 'A focused site for a small practice can be live in days with a pack. A strategic build is driven more by content, positioning and stakeholder alignment than by technical work, and we agree a clear timeline in scoping.'],
-  ['What should a consulting website include?', 'Sharp positioning above the fold, case studies with outcomes, an insights hub, credible partner bios, clear service explanations, trust signals and an easy, repeated path to book a discovery call.'],
+  ['What should a consulting website include?', 'Sharp positioning above the fold, clear project outcomes, an insights hub, credible partner bios, clear service explanations, trust signals and an easy, repeated path to book a discovery call.'],
   ['Redesign my existing site or build new?', 'If your positioning and content are sound but the site is slow, dated or hard to edit, a redesign usually pays off best and protects your search visibility. If you’re launching or rebranding, a fresh build is faster and cleaner. The audit tells you which.'],
   ['Can a website really generate enquiries for a consulting firm?', 'Yes, when it’s built as a funnel rather than a brochure. Most senior buyers research quietly before reaching out, so the site has to demonstrate expertise, build confidence and make booking a call effortless.'],
   ['What platform will you use?', 'Whatever fits your firm, commonly WordPress, Webflow or a custom build, chosen for control, speed, search and integrations. We recommend one in the audit rather than pushing a favourite.'],
@@ -78,7 +78,7 @@ const faqs: [string, string][] = [
   ['Do you run our marketing campaigns?', 'Our core scope is design, development, branding and the automation behind your site, plus the collateral your campaigns run on. Campaign management is scoped separately, and we’ll be clear on what’s included in the audit.'],
 ]
 
-const strip = ['Clear positioning', 'Case studies', 'Insights hub', 'Partner bios', 'Book a discovery call', 'WhatsApp enquiries', 'Shareable summaries', 'CRM connection', 'Fast on mobile', 'Accessible design']
+const strip = ['Clear positioning', 'Project outcomes', 'Insights hub', 'Partner bios', 'Book a discovery call', 'WhatsApp enquiries', 'Shareable summaries', 'CRM connection', 'Fast on mobile', 'Accessible design']
 
 /* ---------- Helpers ---------- */
 const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`
@@ -139,7 +139,7 @@ function DoubtExplorer() {
     </div>,
     <div key="1" className="grid gap-3 sm:grid-cols-2">
       <div className="rounded-xl bg-[#f5f0ff] p-4"><p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: ACCENT }}>Our framework</p><p className="mt-1 font-bold text-[#102a3d]">The 3-Lever Cash Model</p><p className="mt-1 text-xs text-[#5e6b76]">Inventory · Receivables · Payables, explained in one page.</p></div>
-      <div className="rounded-xl border border-[#e7e0fa] p-4 text-xs text-[#33424e]"><p className="font-bold text-[#102a3d]">Case study · Auto components</p><p className="mt-2"><b>Problem:</b> cash locked in stock.</p><p><b>Approach:</b> 3-lever review.</p><p><b>Result:</b> named, measured outcome.</p></div>
+      <div className="rounded-xl border border-[#e7e0fa] p-4 text-xs text-[#33424e]"><p className="font-bold text-[#102a3d]">Engagement · Auto components</p><p className="mt-2"><b>Challenge:</b> cash tied up in stock.</p><p><b>Approach:</b> a three-part review.</p><p><b>Outcome:</b> clear, measured results.</p></div>
     </div>,
     <div key="2" className="grid grid-cols-3 gap-3 text-center">
       {['Partner 1', 'Partner 2', 'Partner 3'].map((n) => (
@@ -247,8 +247,8 @@ function SiteCompare() {
         <p className="mb-3 text-xs font-bold uppercase tracking-wider" style={{ color: ACCENT }}>After · clear authority</p>
         <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: ACCENT }}>Strategy advisory</p>
         <p className="mt-1 text-2xl font-bold leading-tight text-[#102a3d]">The growth partner for founder-led manufacturers.</p>
-        <div className="mt-3 flex gap-2 text-[11px] font-semibold"><span className="rounded-full px-3 py-1.5 text-white" style={{ background: ACCENT }}>Book a call</span><span className="rounded-full border border-[#d9cff7] px-3 py-1.5 text-[#102a3d]">See case studies</span></div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[10px] text-[#5e6b76]">{['Case study', 'Framework', 'Partners'].map((t) => <div key={t} className="rounded-lg border border-[#e7e0fa] bg-white p-2.5 font-semibold">{t}</div>)}</div>
+        <div className="mt-3 flex gap-2 text-[11px] font-semibold"><span className="rounded-full px-3 py-1.5 text-white" style={{ background: ACCENT }}>Book a call</span><span className="rounded-full border border-[#d9cff7] px-3 py-1.5 text-[#102a3d]">Browse insights</span></div>
+        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[10px] text-[#5e6b76]">{['Outcomes', 'Framework', 'Partners'].map((t) => <div key={t} className="rounded-lg border border-[#e7e0fa] bg-white p-2.5 font-semibold">{t}</div>)}</div>
       </div>
       <div className="absolute inset-0 bg-[#ececec] p-6" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#e36a27]">Before · generic</p>
@@ -256,7 +256,7 @@ function SiteCompare() {
         <p className="mt-4 text-base font-bold text-[#8c8c8c]">Welcome to our firm</p>
         <p className="mt-1 text-[10px] leading-tight text-[#b0b0b0]">We offer a wide range of consulting services to organisations of all sizes across many sectors, delivering excellence and value through innovative solutions.</p>
         <div className="mt-3 h-16 rounded bg-[#dcdcdc]" />
-        <p className="mt-3 text-[10px] text-[#b0b0b0]">Contact us · No case studies · No clear next step</p>
+        <p className="mt-3 text-[10px] text-[#b0b0b0]">Contact us · No proof of outcomes · No clear next step</p>
       </div>
       <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_0_1px_rgba(0,0,0,.1)]" style={{ left: `${pos}%` }} />
       <div className="pointer-events-none absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg" style={{ left: `${pos}%` }}><span className="text-[#102a3d]">↔</span></div>
@@ -301,7 +301,7 @@ export default function ConsultingPage() {
     <div className="page-wrapper">
       <SEO
         title="Consulting — Websites for Consulting & Advisory Firms | OnlineKarDo"
-        description="Websites for consulting and advisory firms in India: clear positioning, case studies, thought leadership and a frictionless path to a discovery call. Build new or rebuild. Free audit."
+        description="Websites for consulting and advisory firms in India: clear positioning, project outcomes, thought leadership and a frictionless path to a discovery call. Build new or rebuild. Free audit."
         canonical="/industries/consulting"
       />
       <style>{styles}</style>
