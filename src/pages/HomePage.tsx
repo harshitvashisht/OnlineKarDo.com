@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Zap, Globe, Smartphone, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Zap, Globe, Smartphone, AlertCircle, User, Building2, Mail, MessageCircle, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { CSSProperties } from 'react'
@@ -385,7 +385,7 @@ const homepageMetrics = [
   { value: 3, suffix: '', label: 'connected service areas', Icon: Globe },
   { value: 14, suffix: '', label: 'individual setup services', Icon: Check },
   { value: 3, suffix: '', label: 'fixed-scope setup packs', Icon: Smartphone },
-  { value: 24, endValue: 72, suffix: ' hours', label: 'pack delivery target*', Icon: Zap },
+  { value: 24, endValue: 72, suffix: '', label: 'pack delivery target (hours)*', Icon: Zap },
 ]
 
 function AnimatedMetric({ value, endValue, suffix, label, Icon, className = '' }: { value: number; endValue?: number; suffix: string; label: string; Icon: LucideIcon; className?: string }) {
@@ -429,13 +429,66 @@ function AnimatedMetric({ value, endValue, suffix, label, Icon, className = '' }
 
   const startValue = Math.round(value * progress)
   const finishValue = endValue === undefined ? undefined : Math.round(endValue * progress)
-  return <article ref={metricRef} className={`min-h-52 border-[#dce8ec] px-5 py-7 md:px-7 md:py-9 ${className}`}>
-    <span className="mb-6 grid h-11 w-11 place-items-center rounded-full bg-[#f1f3e8] text-[#102a3d]"><Icon size={21}/></span>
+  const iconBg = [
+    'bg-gradient-to-br from-[#087b87] to-[#44c7c3]',
+    'bg-gradient-to-br from-[#25d366] to-[#128c7e]',
+    'bg-gradient-to-br from-[#4285f4] to-[#0866ff]',
+    'bg-gradient-to-br from-[#f0b429] to-[#e87722]'
+  ][Math.abs(label.split('').reduce((a, c) => a + c.charCodeAt(0), 0)) % 4]
+  return <article ref={metricRef} className={`min-h-52 border-[#dce8ec] px-5 py-7 md:px-7 md:py-9 text-center ${className}`}>
+    <span className={`mb-6 grid h-11 w-11 place-items-center rounded-full ${iconBg} text-white mx-auto shadow-[0_8px_24px_rgba(0,0,0,.15)]`}><Icon size={21}/></span>
     <div className="font-display text-5xl leading-none tracking-[-.07em] text-[#222] md:text-6xl" aria-label={`${value}${endValue === undefined ? '' : ` to ${endValue}`}${suffix} ${label}`}>
       {String(startValue).padStart(2, '0')}{finishValue === undefined ? '' : `–${String(finishValue).padStart(2, '0')}`}<span className="ml-1 text-[#55c9c0]">{suffix}</span>
     </div>
-    <p className="mb-0 mt-5 max-w-[15rem] text-sm leading-relaxed text-[#5f6466] md:text-base">{label}</p>
+    <p className="mb-0 mt-5 max-w-[15rem] text-sm leading-relaxed text-[#5f6466] md:text-base mx-auto">{label}</p>
   </article>
+}
+
+function Field({ label, name, type = 'text', placeholder, icon: Icon, required }: { label: string; name: string; type?: string; placeholder: string; icon: React.ReactElement; required?: boolean }) {
+  return (
+    <label className="group grid gap-1.5">
+      <span className="text-sm font-semibold text-white/90">{label}{required && <span className="text-[#7de4d9] ml-1">*</span>}</span>
+      <div className="relative">
+        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 group-focus-within:text-[#7de4d9] transition-colors" aria-hidden="true">{Icon}</span>
+        <input
+          required={required}
+          name={name}
+          type={type}
+          autoComplete={type === 'email' ? 'email' : type === 'tel' ? 'tel' : name}
+          placeholder={placeholder}
+          className="w-full min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-12 py-3 text-base text-white placeholder:text-white/40 outline-none transition-all duration-200 focus:border-[#7de4d9] focus:ring-4 focus:ring-[#7de4d9]/20 peer"
+        />
+        <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#7de4d9]/10 to-[#7de4d9]/0 opacity-0 peer-focus:opacity-100 transition-opacity duration-200 pointer-events-none" />
+      </div>
+    </label>
+  )
+}
+
+function SelectField({ label, name, options, required }: { label: string; name: string; options: { value: string; label: string; disabled?: boolean }[]; required?: boolean }) {
+  return (
+    <label className="group grid gap-1.5">
+      <span className="text-sm font-semibold text-white/90">{label}{required && <span className="text-[#7de4d9] ml-1">*</span>}</span>
+      <div className="relative">
+        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 group-focus-within:text-[#7de4d9] transition-colors" aria-hidden="true"><MessageCircle size={18} /></span>
+        <select
+          name={name}
+          defaultValue=""
+          required={required}
+          className="w-full min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-12 py-3 pr-10 text-base text-white outline-none transition-all duration-200 focus:border-[#7de4d9] focus:ring-4 focus:ring-[#7de4d9]/20 appearance-none peer cursor-pointer"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%237de4d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'right 12px center'
+          }}
+        >
+          {options.map((opt, i) => (
+            <option key={i} value={opt.value} disabled={opt.disabled} className="text-[#102a3d]">{opt.label}</option>
+          ))}
+        </select>
+        <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#7de4d9]/10 to-[#7de4d9]/0 opacity-0 peer-focus:opacity-100 transition-opacity duration-200 pointer-events-none" />
+      </div>
+    </label>
+  )
 }
 
 function CompactEnquiryForm() {
@@ -457,19 +510,96 @@ function CompactEnquiryForm() {
     }
   }
 
-  if (status === 'sent') return <div className="rounded-2xl border border-[#7de4d9]/30 bg-[#7de4d9]/10 p-5 text-center" role="status"><span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-[#7de4d9] text-[#123145]"><Check size={19}/></span><h4 className="mt-3 font-display text-xl font-semibold text-white">Thanks for reaching out.</h4><p className="mb-0 mt-1 text-sm text-white/65">Your enquiry has been sent. We’ll be in touch soon.</p></div>
+  if (status === 'sent') return (
+    <div className="rounded-2xl border border-[#7de4d9]/30 bg-[#7de4d9]/10 p-8 text-center" role="status">
+      <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#7de4d9] text-[#123145]"><Check size={24}/></span>
+      <h4 className="mt-4 font-display text-2xl font-semibold text-white">Thanks for reaching out.</h4>
+      <p className="mb-0 mt-2 text-base text-white/70">Your enquiry has been sent. We'll be in touch soon.</p>
+    </div>
+  )
 
-  return <form className="grid grid-cols-1 gap-3 sm:grid-cols-2" onSubmit={submit}>
-    <input type="hidden" name="_subject" value="OnlineKarDo website enquiry"/>
-    <label className="grid gap-1.5 text-sm font-semibold text-white/85">Your name<input required name="name" autoComplete="name" placeholder="Name" className="min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-3 text-base text-white placeholder:text-white/50 outline-none transition focus:border-[#7de4d9]"/></label>
-    <label className="grid gap-1.5 text-sm font-semibold text-white/85">Business name<input required name="business_name" autoComplete="organization" placeholder="Your business" className="min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-3 text-base text-white placeholder:text-white/50 outline-none transition focus:border-[#7de4d9]"/></label>
-    <label className="grid gap-1.5 text-sm font-semibold text-white/85">Email<input required type="email" name="email" autoComplete="email" placeholder="you@example.com" className="min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-3 text-base text-white placeholder:text-white/50 outline-none transition focus:border-[#7de4d9]"/></label>
-    <label className="grid gap-1.5 text-sm font-semibold text-white/85">WhatsApp number<input required type="tel" name="phone" autoComplete="tel" placeholder="+91 98765 43210" className="min-h-12 rounded-xl border border-white/20 bg-[#0b1724]/65 px-3 text-base text-white placeholder:text-white/50 outline-none transition focus:border-[#7de4d9]"/></label>
-    <label className="grid gap-1.5 text-xs font-semibold text-white/70 sm:col-span-2">What do you need help with?<select name="interest" defaultValue="" required className="min-h-11 rounded-xl border border-white/15 bg-[#0b1724]/70 px-3 text-sm text-white outline-none transition focus:border-[#7de4d9]"><option value="" disabled className="text-[#102a3d]">Choose a service or setup</option><option className="text-[#102a3d]">Website</option><option className="text-[#102a3d]">WhatsApp commerce</option><option className="text-[#102a3d]">Local discovery and social</option><option className="text-[#102a3d]">Setup pack</option><option className="text-[#102a3d]">Monthly plan</option><option className="text-[#102a3d]">Something else</option></select></label>
-    {status === 'error' && <p className="sm:col-span-2 mb-0 text-sm text-[#ffb6b6]" role="alert">{errorMessage}</p>}
-    <button disabled={status === 'sending'} type="submit" className="mt-1 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#7de4d9] px-5 font-bold text-[#123145] transition hover:bg-[#55c9c0] disabled:cursor-wait disabled:opacity-60 sm:col-span-2">{status === 'sending' ? 'Sending…' : 'Send enquiry'}{status !== 'sending' && <ArrowUpRight size={16}/>}</button>
-    <p className="sm:col-span-2 mb-0 text-center text-xs text-white/40">Your details go to the OnlineKarDo team through our enquiry form.</p>
-  </form>
+  return (
+    <form className="space-y-5" onSubmit={submit}>
+      <input type="hidden" name="_subject" value="OnlineKarDo website enquiry" />
+      
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Field
+          label="Your name"
+          name="name"
+          type="text"
+          placeholder="Your name"
+          icon={<User size={18} />}
+          required
+        />
+        <Field
+          label="Business name"
+          name="business_name"
+          type="text"
+          placeholder="Your business name"
+          icon={<Building2 size={18} />}
+          required
+        />
+        <Field
+          label="Email"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          icon={<Mail size={18} />}
+          required
+        />
+        <Field
+          label="WhatsApp number"
+          name="phone"
+          type="tel"
+          placeholder="+91 98765 43210"
+          icon={<MessageCircle size={18} />}
+          required
+        />
+      </div>
+      
+      <SelectField
+        label="What do you need help with?"
+        name="interest"
+        options={[
+          { value: '', label: 'Choose a service or setup', disabled: true },
+          { value: 'Website', label: 'Website' },
+          { value: 'WhatsApp commerce', label: 'WhatsApp commerce' },
+          { value: 'Local discovery and social', label: 'Local discovery and social' },
+          { value: 'Setup pack', label: 'Setup pack' },
+          { value: 'Monthly plan', label: 'Monthly plan' },
+          { value: 'Something else', label: 'Something else' },
+        ]}
+        required
+      />
+      
+      {status === 'error' && (
+        <div className="flex items-center gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm" role="alert">
+          <AlertCircle size={16} className="shrink-0" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+      
+      <button
+        disabled={status === 'sending'}
+        type="submit"
+        className="w-full min-h-14 rounded-full bg-gradient-to-r from-[#7de4d9] to-[#55c9c0] px-6 py-3 font-bold text-[#123145] text-base transition-all duration-200 hover:shadow-[0_8px_24px_rgba(91,236,207,.4)] hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none flex items-center justify-center gap-2"
+      >
+        {status === 'sending' ? (
+          <>
+            <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#123145]/30 border-t-[#123145]" />
+            Sending...
+          </>
+        ) : (
+          <>
+            Send enquiry
+            <ArrowUpRight size={18} />
+          </>
+        )}
+      </button>
+      
+      <p className="text-center text-xs text-white/40">Your details go to the OnlineKarDo team through our enquiry form.</p>
+    </form>
+  )
 }
 
 interface PhonePreviewProps {
@@ -616,14 +746,13 @@ export default function HomePage() {
       <LocalBusinessSchema />
 
       {/* Immersive homepage hero */}
-      <section id="homepage-hero" className={`relative isolate mt-3 min-h-[880px] overflow-hidden bg-[#082c50] pb-8 pt-36 text-white shadow-[0_26px_80px_rgba(6,31,61,.22)] transition-[margin,border-radius] duration-700 ease-out md:mt-5 md:min-h-[calc(100svh-40px)] md:pt-44 xl:mt-6 xl:min-h-[calc(100svh-48px)] ${heroGutter}`}>
+      <section id="homepage-hero" className={`relative isolate mt-3 min-h-[880px] overflow-hidden bg-[#082c50] pb-8 pt-28 text-white shadow-[0_26px_80px_rgba(6,31,61,.22)] transition-[margin,border-radius] duration-700 ease-out md:mt-5 md:min-h-[calc(100svh-40px)] md:pt-36 xl:mt-6 xl:min-h-[calc(100svh-48px)] ${heroGutter}`}>
         <div aria-hidden="true" className="absolute inset-0 z-0 bg-[#082c50]" />
-        <div aria-hidden="true" className="absolute inset-y-[10%] right-[2%] z-[1] hidden w-[56%] grid-cols-[1.1fr_.95fr_.95fr] grid-rows-2 gap-3 lg:grid xl:gap-4">
+        <div aria-hidden="true" className="absolute inset-y-[10%] right-[2%] z-[1] hidden w-[48%] grid-cols-[1.1fr_.95fr_.95fr] grid-rows-2 gap-3 lg:grid xl:gap-4">
           {heroBusinessPhotos.map((photo, index) => (
             <figure key={photo.label} className={`group relative min-h-0 overflow-hidden rounded-[24px] border border-white/30 shadow-[0_18px_46px_rgba(0,0,0,.3)] ${index === 0 ? 'col-start-1 row-span-2 row-start-1' : index === 1 ? 'col-start-2 row-start-1' : index === 2 ? 'col-start-3 row-start-1' : index === 3 ? 'col-start-2 row-start-2' : 'col-start-3 row-start-2'}`}>
               <img src={photo.src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#062846]/65 via-transparent to-[#062846]/5" />
-              <figcaption className="absolute bottom-3 left-3 rounded-full border border-white/45 bg-[#062846]/85 px-3 py-1.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-md xl:bottom-4 xl:left-4 xl:text-xs">{photo.label}</figcaption>
             </figure>
           ))}
         </div>
@@ -631,8 +760,8 @@ export default function HomePage() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#052649]/55 via-transparent to-transparent" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] opacity-15 [background:radial-gradient(circle_at_75%_16%,rgba(134,244,239,.7),transparent_24%),radial-gradient(circle_at_13%_68%,rgba(89,190,235,.38),transparent_30%)]" />
         <div aria-hidden="true" className="absolute right-[10%] top-[20%] z-[3] hidden h-72 w-72 rounded-full bg-cyan-300/20 blur-[100px] motion-safe:animate-soft-float lg:block" />
-        <div className="container relative z-10 flex min-h-[610px] flex-col justify-center px-4 pb-20 md:min-h-[620px] md:px-12 lg:px-16 xl:min-h-[650px]">
-          <div className="relative z-10 lg:max-w-[56%]">
+        <div className="container relative z-10 flex min-h-[560px] flex-col justify-start items-start pb-20 md:min-h-[580px] xl:min-h-[600px]">
+          <div className="relative z-10 lg:max-w-[44%] flex-1 w-full px-4 sm:px-0">
           <div className="mb-6 inline-flex w-fit items-center gap-3 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-cyan-100 backdrop-blur-md md:text-xs">
             <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#71f0dd] opacity-60 motion-reduce:animate-none"/><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#71f0dd]"/></span>
             Digital foundations for local business
@@ -644,7 +773,6 @@ export default function HomePage() {
               <figure key={photo.label} className={`relative aspect-[1.7/1] overflow-hidden rounded-xl border border-white/35 shadow-lg ${index === 4 ? 'col-span-2 lg:col-span-1' : ''}`}>
                 <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#062846]/65 to-transparent" />
-                <figcaption className="absolute bottom-2 left-2 right-2 truncate rounded-md bg-[#062846]/85 px-2 py-1 text-[9px] font-bold tracking-wide text-white backdrop-blur-sm">{photo.label}</figcaption>
               </figure>
             ))}
           </div>
@@ -652,20 +780,6 @@ export default function HomePage() {
             <button className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#63d6c8] px-7 py-4 text-sm font-extrabold text-[#062d43] shadow-[0_12px_35px_rgba(4,24,49,.24)] transition duration-300 hover:-translate-y-1 hover:bg-[#91f0e2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:px-9 md:text-base" onClick={() => openEnquiry('General enquiry')}>Let&apos;s talk <ArrowUpRight size={18}/></button>
             <Link to="/services" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-white/55 bg-white/[.08] px-7 py-4 text-sm font-bold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:px-9 md:text-base">Explore services <ArrowUpRight size={17}/></Link>
           </div>
-          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/80 md:text-base"><Check size={16} className="text-[#91f0e2]"/><span>Clear scope</span><span className="text-white/35">/</span><span>Upfront pricing from <b className="text-white">₹499</b></span><span className="text-white/35">/</span><span>Built for phones first</span></div>
-          </div>
-        </div>
-        <div className="container relative z-10 mt-2 px-4 md:px-12 lg:px-16">
-          <div className="border-t border-white/30 pt-5 md:pt-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <span className="text-xs font-semibold uppercase tracking-[.16em] text-white/65">A setup that meets customers where they are</span>
-              <div className="flex flex-wrap items-center gap-3 md:gap-4" aria-label="Platforms OnlineKarDo helps businesses set up">
-                <span className="rounded-full border border-white/25 bg-white/[.08] px-4 py-2 text-sm font-bold text-white/90 backdrop-blur-sm">Google Business</span>
-                <span className="rounded-full border border-white/25 bg-white/[.08] px-4 py-2 text-sm font-bold text-white/90 backdrop-blur-sm">WhatsApp</span>
-                <span className="rounded-full border border-white/25 bg-white/[.08] px-4 py-2 text-sm font-bold text-white/90 backdrop-blur-sm">Instagram</span>
-                <span className="rounded-full border border-white/25 bg-white/[.08] px-4 py-2 text-sm font-bold text-white/90 backdrop-blur-sm">Razorpay</span>
-              </div>
-            </div>
           </div>
         </div>
         <a href="#homepage-content" aria-label="Scroll to explore OnlineKarDo" className="absolute bottom-28 right-5 z-10 hidden h-12 w-12 animate-bounce place-items-center rounded-full border border-white/45 bg-white/10 text-white backdrop-blur-md motion-reduce:animate-none md:grid"><ChevronDown size={19}/></a>
@@ -678,18 +792,20 @@ export default function HomePage() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#052649]/75 via-transparent to-[#072b50]/35" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-30 [background:radial-gradient(circle_at_75%_16%,rgba(134,244,239,.7),transparent_24%),radial-gradient(circle_at_13%_68%,rgba(89,190,235,.38),transparent_30%)]" />
         <div className="container relative z-10 mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+          <div className="max-w-3xl">
             <span className="eyebrow mb-2 inline-block text-[#75e8db]">Your digital toolkit</span>
             <h2 className="font-display text-2xl font-semibold tracking-[-.04em] md:text-3xl">Set up for platforms people already use.</h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-white">We help connect your business presence across discovery, conversations, social and payments.</p>
         </div>
-        <div className="brand-marquee-mask space-y-3" aria-hidden="true">
+        <div className="brand-marquee-mask space-y-3 max-w-[1400px] mx-auto" aria-hidden="true">
           {[false, true].map((reverse, row) => {
-            const platforms = ['Google Business Profile', 'WhatsApp Business', 'Instagram', 'Facebook', 'Razorpay', 'Google Maps', 'Meta']
-            const repeated = [...platforms, ...platforms]
-            return <div key={row} className={`brand-marquee-track ${reverse ? 'brand-marquee-reverse' : ''}`}>
-              {repeated.map((brand, index) => <span key={`${row}-${index}`} className="brand-marquee-item"><i className={`brand-mark brand-mark-${platforms.indexOf(brand)}`} />{brand}</span>)}
+            const items = row === 0
+              ? ['Google Business Profile', 'WhatsApp Business', 'Instagram', 'Facebook', 'Razorpay', 'Google Maps', 'Meta']
+              : ['One-page website', 'WhatsApp catalogue', 'Digital menu + QR', 'Payment links', 'Local SEO', 'Domain & email', 'Monthly care']
+            const repeated = [...items, ...items]
+            return <div key={row} className={`brand-marquee-track ${reverse ? 'brand-marquee-reverse' : ''} ${row === 1 ? 'brand-marquee-row-2' : ''}`}>
+              {repeated.map((item, index) => <span key={`${row}-${index}`} className="brand-marquee-item"><i className={`brand-mark brand-mark-${row === 0 ? index % 7 : index % 7}`} />{item}</span>)}
             </div>
           })}
         </div>
@@ -776,13 +892,13 @@ export default function HomePage() {
       <section className="showcase-section bg-[#eaf8f7] py-20 md:py-28 lg:py-32" id="examples">
         <div className="container">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 lg:mb-16">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl mx-auto text-center lg:text-left lg:mx-0">
               <span className="eyebrow inline-block mb-4 text-[#087b87]">Picture your business here</span>
               <h2 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[0.98] tracking-[-0.065em] text-[#132c3d]">
                 Small screen.<br /><span className="text-[#087b87]">Big first impression.</span>
               </h2>
             </div>
-            <p className="text-lg leading-relaxed text-[#536a78] max-w-md lg:max-w-xl">
+            <p className="text-lg leading-relaxed text-[#536a78] max-w-md lg:max-w-xl mx-auto lg:mx-0">
               Practical, phone-first pages designed around how customers actually browse, ask and order.
             </p>
           </div>
@@ -815,12 +931,12 @@ export default function HomePage() {
 
       <section className="bg-[#f4f8fa] py-10 md:py-14" aria-label="OnlineKarDo at a glance">
         <div className="container">
-          <div className="mt-12 grid grid-cols-2 border-y border-[#dce8ec] bg-white/70 md:mt-16 md:grid-cols-4">
+          <div className="mt-12 grid grid-cols-2 border-y border-[#dce8ec] bg-white/70 md:mt-16 md:grid-cols-4 text-center">
             {homepageMetrics.map(({ value, endValue, suffix, label, Icon }, index) => (
               <AnimatedMetric key={label} value={value} endValue={endValue} suffix={suffix} label={label} Icon={Icon} className={`${index % 2 === 0 ? 'border-r' : ''} ${index < 2 ? 'border-b md:border-b-0' : ''} ${index === 1 ? 'md:border-r' : ''} ${index === 3 ? 'md:border-r-0' : 'md:border-r'}`} />
             ))}
           </div>
-          <p className="mt-3 text-right text-xs text-[#71828d]">*Target timelines start after required business details are received; third-party approvals may take longer.</p>
+          <p className="mt-3 text-center text-xs text-[#71828d]">*Target timelines start after required business details are received; third-party approvals may take longer.</p>
         </div>
       </section>
 
@@ -828,10 +944,10 @@ export default function HomePage() {
       <section className="packs-section !bg-[#f5f5f1] py-14 md:py-20" id="packs">
         <div className="container">
           <div className={`bg-[#222] p-6 text-white shadow-[0_30px_90px_rgba(18,28,40,.2)] transition-[width,border-radius] duration-700 ease-out md:p-10 lg:p-14 ${packExpanded ? 'relative left-1/2 w-screen max-w-none -translate-x-1/2 rounded-none' : 'mx-auto max-w-[1440px] rounded-[32px] lg:rounded-[38px]'}`}>
-            <div className="max-w-5xl">
+            <div className="max-w-5xl mx-auto text-center">
               <span className="eyebrow mb-5 inline-block text-[#65d9cd]">One-time setup · clear scope</span>
               <h2 className="mb-5 font-display text-5xl font-medium leading-[.98] tracking-[-.07em] text-white md:text-7xl lg:text-8xl">Pick your starting point.<br/>Make the next move clear.</h2>
-              <p className="max-w-3xl text-base leading-relaxed text-white/70 md:text-lg">Choose a practical package for your business. See what is included, understand the next steps and send an enquiry when you’re ready.</p>
+              <p className="max-w-3xl text-base leading-relaxed text-white/70 md:text-lg mx-auto">Choose a practical package for your business. See what is included, understand the next steps and send an enquiry when you're ready.</p>
             </div>
 
             <div className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-[1.15fr_.85fr] lg:gap-6">
@@ -890,14 +1006,14 @@ export default function HomePage() {
                 Clarity is part<br />of the experience.
               </h2>
               <p className="max-w-md text-lg leading-relaxed text-white/65">
-                Know what you’re choosing, what to prepare and where your setup can go next.
+                Know what you're choosing, what to prepare and where your setup can go next.
               </p>
               <Link to="/fineprint" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:border-[#65d9cd] hover:bg-white/[.06]">
                 Read the full details <ArrowUpRight size={15} />
               </Link>
               <div className="faq-contact-card mt-8 rounded-[24px] border border-white/10 bg-white/[.06] p-5 backdrop-blur-sm md:p-6">
                 <span className="text-xs font-bold uppercase tracking-[.13em] text-[#78e4da]">Still deciding?</span>
-                <p className="mb-4 mt-2 text-sm leading-relaxed text-white/65">Tell us what you’re trying to set up. We’ll help you find a practical place to start.</p>
+                <p className="mb-4 mt-2 text-sm leading-relaxed text-white/65">Tell us what you're trying to set up. We'll help you find a practical place to start.</p>
                 <Link to="/contact" className="inline-flex items-center gap-2 font-bold text-white hover:text-[#78e4da]">Talk to our team <ArrowUpRight size={15}/></Link>
               </div>
             </div>
@@ -906,9 +1022,9 @@ export default function HomePage() {
               {[
                 ['How do I choose the right setup?', 'Start with the main thing customers need to do: understand your offer, browse products, place an enquiry or find your location. The service pages show an interactive sample for each option.'],
                 ['What do I need to share?', 'Your business name, contact details, brand assets if available, photos, prices and the information customers ask you for most often. The enquiry form guides you through the right details.'],
-                ['Can I combine services?', 'Yes. Choose individual services, add a setup pack and include Basic Care or a monthly plan in the enquiry form. We\'ll confirm the scope with you.'],
+                ['Can I combine services?', "Yes. Choose individual services, add a setup pack and include Basic Care or a monthly plan in the enquiry form. We'll confirm the scope with you."],
                 ['How long does it really take?', 'The delivery target is 24–48 hours for Starter and about 48–72 hours for Business and Seller packs after we receive complete details. Third-party verifications can take longer.'],
-                ['What if I already have a website?', 'You can ask us about adding a service or selecting a small setup that fits what you already have. We’ll confirm the scope and any access needed before work begins.'],
+                ['What if I already have a website?', "You can ask us about adding a service or selecting a small setup that fits what you already have. We'll confirm the scope and any access needed before work begins."],
                 ['Is there ongoing support?', 'Yes. Monthly options include Basic Care, Social Lite, Social Growth and Digital Care Plus. Each plan has a defined scope you can review before choosing.']
               ].map(([question, answer], index) => (
                 <details key={question} className="faq-item group rounded-[20px] border border-white/10 bg-white/[.045] p-5 transition duration-300 hover:border-white/25 hover:bg-white/[.07] md:p-6" open={index === 0}>
@@ -931,7 +1047,7 @@ export default function HomePage() {
       {/* Platforms and trust */}
       <section className="platform-trust-section" aria-labelledby="platform-trust-title">
         <div className="container">
-          <div className="platform-trust-heading">
+          <div className="platform-trust-heading max-w-3xl mx-auto text-center">
             <span className="platform-trust-kicker">A connected digital setup</span>
             <h2 id="platform-trust-title">Built around the tools your customers know.</h2>
             <p>Practical websites, commerce and discovery setups that work with the platforms your business uses.</p>
@@ -952,17 +1068,17 @@ export default function HomePage() {
       <section className="final-cta relative bg-[#101c29] py-20 md:py-28 lg:py-32 text-white overflow-hidden">
         <div className="container relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            <div className="space-y-8">
-              <div className="brand-mark inline-flex items-center gap-2 mb-4">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 font-display text-xl font-bold">OK</span>
+            <div className="space-y-8 mx-auto max-w-xl text-center lg:text-left lg:mx-0">
+              <div className="brand-mark mb-4 mx-auto lg:mx-0">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 font-display text-xl font-bold text-white">OK</span>
               </div>
-              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[0.92] tracking-[-0.08em] max-w-xl">
+              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[0.92] tracking-[-0.08em] max-w-xl mx-auto">
                 Let's create something<br />extraordinary together.
               </h2>
-              <p className="text-lg text-white/70 max-w-xl">
-                Tell us what you want customers to see, find or do. We’ll help you choose a practical starting point.
+              <p className="text-lg text-white/70 max-w-xl mx-auto">
+                Tell us what you want customers to see, find or do. We'll help you choose a practical starting point.
               </p>
-              <ul className="space-y-3">
+              <ul className="space-y-3 mx-auto max-w-xl lg:mx-0">
                 {[
                   'Websites and business contact details',
                   'WhatsApp catalogue and order enquiries',
@@ -983,7 +1099,7 @@ export default function HomePage() {
                 <h3 className="font-display text-2xl font-semibold mt-2">Tell us what your business needs</h3>
               </div>
               <p className="text-white/60 text-sm mb-6">
-                Share a few details and we’ll follow up about the service, pack or monthly plan you have in mind.
+                Share a few details and we'll follow up about the service, pack or monthly plan you have in mind.
               </p>
               <CompactEnquiryForm />
             </div>
