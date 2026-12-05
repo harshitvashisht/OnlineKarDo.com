@@ -739,7 +739,7 @@ export default function HomePage() {
         title="Digital Setup for Local Business | OnlineKarDo"
         description="Websites, WhatsApp ordering and digital setup for Indian small businesses. Pick a fixed-price pack and get started with OnlineKarDo."
         canonical="/"
-        ogImage="/assets/onlinekardo-logo.jpeg"
+        ogImage="/assets/onlinekardo-logo.png"
       />
       <OrganizationSchema />
       <WebsiteSchema />

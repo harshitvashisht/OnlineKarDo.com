@@ -21,6 +21,16 @@
   --animate-soft-float: soft-float 6s ease-in-out infinite;
 }
 
+/* Phones only (under 640px): Tailwind's built-in container is forced to
+   width:100% there, which removes the side padding. Larger screens keep
+   Tailwind's default container exactly as before. */
+@utility container {
+  @media (width < 40rem) {
+    width: calc(100% - 32px);
+    margin-inline: auto;
+  }
+}
+
 @keyframes marquee-left {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }

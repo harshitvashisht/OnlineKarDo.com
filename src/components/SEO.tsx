@@ -15,7 +15,7 @@ export function SEO({
   title,
   description,
   canonical,
-  ogImage = '/assets/onlinekardo-logo.jpeg',
+  ogImage = '/assets/onlinekardo-logo.png',
   ogType = 'website',
   twitterCard = 'summary_large_image',
   structuredData,
@@ -41,7 +41,7 @@ export function SEO({
       name: siteName,
       logo: {
         '@type': 'ImageObject',
-        url: `${baseUrl}/assets/onlinekardo-logo.jpeg`,
+        url: `${baseUrl}/assets/onlinekardo-logo.png`,
       },
     },
     ...structuredData,
@@ -101,7 +101,7 @@ export function WebsiteSchema() {
             name: 'OnlineKarDo',
             logo: {
               '@type': 'ImageObject',
-              url: 'https://onlinekardo.com/assets/onlinekardo-logo.jpeg',
+              url: 'https://onlinekardo.com/assets/onlinekardo-logo.png',
             },
           },
         })}
@@ -119,7 +119,7 @@ export function OrganizationSchema() {
           '@type': 'Organization',
           name: 'OnlineKarDo',
           url: 'https://onlinekardo.com',
-          logo: 'https://onlinekardo.com/assets/onlinekardo-logo.jpeg',
+          logo: 'https://onlinekardo.com/assets/onlinekardo-logo.png',
           sameAs: [
             'https://wa.me/919187943361',
             'https://instagram.com/onlinekardo',
@@ -347,7 +347,7 @@ export function ArticleSchema(article: {
             name: 'OnlineKarDo',
             logo: {
               '@type': 'ImageObject',
-              url: 'https://onlinekardo.com/assets/onlinekardo-logo.jpeg',
+              url: 'https://onlinekardo.com/assets/onlinekardo-logo.png',
             },
           },
         })}

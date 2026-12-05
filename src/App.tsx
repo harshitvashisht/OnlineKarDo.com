@@ -139,7 +139,7 @@ function Header({ isService, onEnquiry }: HeaderProps) {
     <header className={`site-header !border-0 !bg-transparent !shadow-none !backdrop-blur-none ${homeHeader ? '!absolute !left-0 !right-0 !top-3 !z-50 !h-auto md:!top-5 xl:!top-6' : '!sticky !top-0 !z-50 !h-auto !bg-[#f7fafb]/85 !backdrop-blur-xl'}`}>
       <div className={`container nav-wrap !relative !justify-between ${homeHeader ? '!h-auto !w-full !max-w-none !gap-3 !px-4 !py-2 md:!gap-5 md:!px-10 md:!py-3' : '!h-auto !w-full !max-w-[1440px] !gap-3 !px-4 !py-2 md:!gap-5 md:!px-8'}`}>
         <Link to="/" className="brand !shrink-0 !rounded-full !border !border-white/80 !bg-white/95 !shadow-[0_14px_42px_rgba(5,18,43,.17)] backdrop-blur-xl !h-[48px] !w-[140px] md:!h-[56px] md:!w-[170px] lg:!h-[64px] lg:!w-[200px] !px-0 !py-0" aria-label="OnlineKarDo home">
-          <img className="!w-full !h-full !rounded-full object-cover" src="/assets/onlinekardo-logo.jpeg" alt="OnlineKarDo — Get Your Business Online" />
+          <img className="!w-full !h-full !rounded-full object-cover" src="/assets/onlinekardo-logo.png" alt="OnlineKarDo — Get Your Business Online" />
         </Link>
         <nav id="main-nav" className={`main-nav ${open ? 'open' : ''} !gap-1 !rounded-3xl !border !border-white/80 !bg-white/95 !p-3 !shadow-[0_14px_42px_rgba(5,18,43,.17)] !backdrop-blur-xl md:!relative md:!left-auto md:!right-auto md:!top-auto md:!flex md:!items-center md:!gap-1 md:!rounded-full md:!px-2 md:!py-2`} aria-label="Main navigation">
           {links.slice(0, 3).map(({ label, to }) => (
@@ -260,7 +260,7 @@ function Footer() {
     <footer className="site-footer !bg-[#101c29] !text-[#fffaff]">
       <div className="container footer-main">
         <div className="footer-brand">
-          <img src="/assets/onlinekardo-logo.jpeg" alt="OnlineKarDo" />
+          <img src="/assets/onlinekardo-logo.png" alt="OnlineKarDo" />
           <p>Digital essentials for local businesses, made simpler.</p>
         </div>
         <div className="footer-nav">
